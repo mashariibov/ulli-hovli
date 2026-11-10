@@ -1,11 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState,type FormEvent } from 'react';
-import { useQuery,useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { Button } from '@/components/ui/button';
 import { pageHead } from '@/lib/site';
-import { formatUZS } from '@/lib/pricing';
-import { useMoney } from "@/lib/currency";
-type GuestBooking={reference:string;status:string;visit_date:string;estimated_total:number;final_price:number|null;messages:{id:string;sender:string;body:string}[]};
-export const Route=createFileRoute('/request/$token')({head:()=>({...pageHead('Your visit request','View your Ulli Hovli visit request, messages and final quote.'),meta:[...pageHead('Your visit request','View your Ulli Hovli visit request, messages and final quote.').meta,{name:'robots',content:'noindex, nofollow'}]}),component:Request});
-function Request(){const money=useMoney();const {token}=Route.useParams();const qc=useQueryClient();const [body,setBody]=useState('');const [message,setMessage]=useState('');const {data,error,isPending}=useQuery({queryKey:['guest-booking',token],queryFn:async()=>{const {data,error}=await supabase.rpc('guest_booking',{_token:token});if(error)throw error;return data as GuestBooking|null;},refetchInterval:15000});async function send(e:FormEvent){e.preventDefault();const {error}=await supabase.rpc('guest_reply',{_token:token,_body:body});if(error)setMessage('Unable to send message.');else{setBody('');qc.invalidateQueries({queryKey:['guest-booking',token]});}}return <div className="mx-auto max-w-3xl px-5 py-16"><h1 className="text-5xl">Your visit request</h1>{isPending&&<p className="mt-6">Loading…</p>}{(error||(!isPending&&!data))&&<p className="mt-6">Request not found. Check your private link.</p>}{data&&<><div className="my-8 border-y py-6"><p className="font-semibold">{data.reference}</p><p>{data.visit_date} · {data.status}</p><p className="mt-4">Estimate: {money(data.estimated_total)}</p>{data.final_price!==null&&<p className="mt-2 text-xl font-semibold">Final price: {money(data.final_price)}</p>}{data.status==='Awaiting Guest Approval'&&<Button className="mt-5" onClick={async()=>{const {error}=await supabase.rpc('approve_booking',{_token:token});if(error)setMessage('Unable to approve request.');else qc.invalidateQueries({queryKey:['guest-booking',token]});}}>Approve final price & confirm booking</Button>}</div><div className="space-y-5">{data.messages.map(m=><div key={m.id} className="border-l-2 border-primary pl-4"><p className="text-sm text-muted-foreground">{m.sender==='admin'?'Ulli Hovli':'You'}</p><p className="whitespace-pre-wrap">{m.body}</p></div>)}</div><form onSubmit={send} className="mt-8 space-y-4"><textarea aria-label="Your message" required maxLength={4000} rows={4} className="w-full rounded-md border bg-card p-3" placeholder="Your message" value={body} onChange={e=>setBody(e.target.value)}/><Button>Send message</Button></form></>}<p role="status" className="mt-4">{message}</p></div>;}
+import { BookingChat } from '@/components/BookingChat';
+import { useSiteLang } from '@/i18n/store';
+import { CHAT } from '@/i18n/chat';
+
+export const Route = createFileRoute('/request/$token')({
+  head: () => ({ ...pageHead('Your visit request', 'View your Ulli Hovli visit request, messages and final quote.'), meta: [...pageHead('Your visit request', 'View your Ulli Hovli visit request, messages and final quote.').meta, { name: 'robots', content: 'noindex, nofollow' }] }),
+  component: Request,
+});
+
+function Request() {
+  const { token } = Route.useParams();
+  const t = CHAT[useSiteLang()];
+  return <div className="mx-auto max-w-3xl px-5 py-14">
+    <h1 className="mb-8 text-5xl">{t.page}</h1>
+    <BookingChat token={token} />
+  </div>;
+}

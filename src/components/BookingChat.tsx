@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useMoney } from '@/lib/currency';
 import { useSiteLang } from '@/i18n/store';
 import { CHAT } from '@/i18n/chat';
+import { notifyGuestMessage } from '@/lib/admin.functions';
 
 type Msg = { id: string; sender: string; body: string; created_at?: string };
 type GuestBooking = { reference: string; status: string; visit_date: string; estimated_total: number; final_price: number | null; messages: Msg[] };
@@ -26,7 +27,7 @@ export function BookingChat({ token }: { token: string }) {
     e.preventDefault(); if (!body.trim()) return; setSending(true); setErr('');
     const { error } = await supabase.rpc('guest_reply', { _token: token, _body: body });
     setSending(false);
-    if (error) setErr(t.sendErr); else { setBody(''); qc.invalidateQueries({ queryKey: key }); }
+    if (error) setErr(t.sendErr); else { setBody(''); qc.invalidateQueries({ queryKey: key }); notifyGuestMessage({ data: { token } }).catch(() => {}); }
   }
 
   if (isPending) return <p className="p-6 text-muted-foreground">{t.loading}</p>;

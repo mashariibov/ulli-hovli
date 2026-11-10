@@ -2,6 +2,7 @@
 - [x] Shared registration in top menu; verified designated owner manages additional admins.
 - [x] Admin panel: add page information/photos, edit headings/intros, search and reply to requests, SQL persistence and admin profiles.
 - [ ] Verify signed-in admin content/photo edits, replies and admin grants — waiting for designated owner to register and confirm email; role assignment is configured.
+- [ ] Remix cleanup: this copy's database has the tables but the signup step that hands the main administrator their access is missing — needs the owner's go-ahead and confirmation of the owner email.
 - [x] Phase 1: English site, all pages, price calculator
 - [x] Phase 2: Save bookings (reference number), admin panel, statuses, guest approval link.
 - [ ] Phase 3: Telegram / email notifications — needs bot + domain from owner

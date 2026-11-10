@@ -18,7 +18,20 @@ export const submitBooking = createServerFn({method:'POST'}).inputValidator(inpu
  const quote=calculateQuote({people:data.adults+data.children,services:data.services,meal:data.meal,rooms:Array.from({length:data.rooms},()=>({guests:data.roomGuests})),nights:data.nights,transport:data.transport});
  const {data:booking,error}=await supabaseAdmin.from('bookings').insert({name:data.name,email:data.email,phone:data.phone,visit_date:data.date,details:data,estimated_total:quote.total}).select('reference,access_token').single();
  if(error) throw new Error('Unable to save request. Please try again.');
+ const {notifyAdmin}=await import('./telegram.server');
+ await notifyAdmin([`🆕 Yangi bron: ${booking.reference}`,`👤 ${data.name}`,`📞 ${data.phone}`,`✉️ ${data.email}`,`📅 ${data.date} ${data.time}`,`👥 ${data.adults} katta, ${data.children} bola`,`💰 ${quote.total.toLocaleString('ru-RU')} so‘m`,data.notes?`📝 ${data.notes}`:'']);
  return booking;
+});
+// Called by the guest page after a message is saved; looks up the newest guest message server-side.
+export const notifyGuestMessage = createServerFn({method:'POST'}).inputValidator((input:{token:string})=>({token:String(input.token).slice(0,200)})).handler(async({data})=>{
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+ const {data:b}=await supabaseAdmin.rpc('guest_booking',{_token:data.token});
+ const booking=b as {reference:string;messages:{sender:string;body:string}[]}|null;
+ const last=booking?.messages?.filter(m=>m.sender!=='admin').at(-1);
+ if(!booking||!last)return {ok:false};
+ const {notifyAdmin}=await import('./telegram.server');
+ await notifyAdmin([`💬 Mehmondan xabar: ${booking.reference}`,last.body.slice(0,1500)]);
+ return {ok:true};
 });
 export const adminAccess = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const {data,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});

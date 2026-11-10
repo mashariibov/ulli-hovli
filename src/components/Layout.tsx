@@ -1,0 +1,119 @@
+import { LangSwitcher } from "@/components/LangSwitcher";
+import { CurrencySwitcher } from "@/components/CurrencySwitcher";
+import { useSiteT, useSiteLang } from "@/i18n/store";
+const navKey = (to: string) => to.slice(1) as keyof ReturnType<typeof useSiteT>["nav"];
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { NAV, FOOTER_NAV, SITE } from "@/lib/site";
+import { usePageContent } from "./Content";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "./ui/button";
+import { useAccount } from "@/hooks/use-account";
+import { UserRound, Menu, X, LogOut } from "lucide-react";
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const t = useSiteT();
+  const {data:account} = useAccount();
+  const queryClient=useQueryClient();
+  const navigate=useNavigate();
+  async function signOut(){await queryClient.cancelQueries();queryClient.clear();await supabase.auth.signOut();navigate({to:"/auth",replace:true});}
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+        <Link to="/" className="font-display text-2xl font-semibold text-foreground">
+          Ulli Hovli <span className="text-primary">·</span> <span className="text-sm font-sans uppercase tracking-[0.2em] text-muted-foreground">Turkmen Fortress</span>
+        </Link>
+        <nav className="hidden items-center gap-4 xl:flex">
+          {NAV.map((n) => (
+            <Link key={n.to} to={n.to} className="text-sm text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
+              {t.nav[navKey(n.to)]}
+            </Link>
+          ))}
+          <Link to="/book" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+            {t.ui.book}
+          </Link>
+        </nav>
+        <div className="flex items-center gap-2">
+          <LangSwitcher />
+          <CurrencySwitcher />
+          {!account ? <Button asChild variant="outline"><Link to="/auth"><UserRound/><span>Kirish</span></Link></Button> : <><Button asChild variant="outline"><Link to={account.isAdmin?"/admin":"/account"}><UserRound/>{account.isAdmin?'Admin':'Hisob'}</Link></Button><Button variant="ghost" size="icon" aria-label="Chiqish" onClick={signOut}><LogOut/></Button></>}
+          <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</Button>
+        </div>
+      </div>
+      {open && (
+        <nav className="flex flex-col gap-3 border-t px-5 py-4 xl:hidden">
+          {[...NAV, ...FOOTER_NAV].map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{t.nav[navKey(n.to)]}</Link>
+          ))}
+          <Link to="/book" onClick={() => setOpen(false)} className="font-semibold text-primary">{t.ui.book}</Link>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+export function Footer() {
+  const t = useSiteT();
+  return (
+    <footer className="bg-night text-night-foreground">
+      <div className="ornament" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
+        <div>
+          <p className="font-display text-3xl">Ulli Hovli</p>
+          <p className="mt-2 text-sm opacity-70">{t.ui.tagline}</p>
+          <p className="mt-4 text-sm opacity-70">{t.ui.address}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-sm">
+          {[...NAV, ...FOOTER_NAV].map((n) => (
+            <Link key={n.to} to={n.to} className="opacity-80 hover:text-gold">{t.nav[navKey(n.to)]}</Link>
+          ))}
+        </div>
+        <div className="text-sm opacity-80">
+          <p>{SITE.phone}</p>
+          <p>{SITE.email}</p>
+          <Link to="/book" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{t.ui.planBook}</Link>
+
+        </div>
+      </div>
+      <p className="pb-6 text-center text-xs opacity-50">© {new Date().getFullYear()} Ulli Hovli. {t.ui.rights}</p>
+    </footer>
+  );
+}
+
+export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string | undefined; image?: string | undefined }) {
+  const cms = usePageContent();
+  const content = useSiteLang() === "en" ? cms : null;
+  title = content?.title || title;
+  intro = content?.intro || intro;
+  return (
+    <section className="relative overflow-hidden bg-night text-night-foreground">
+      {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {image && <div className="hero-scrim absolute inset-0" />}
+      <div className="relative mx-auto max-w-5xl px-5 py-24 text-center">
+        <p className="text-xs uppercase tracking-[0.3em] text-gold">{eyebrow}</p>
+        <h1 className="mt-4 text-5xl md:text-6xl">{title}</h1>
+        {intro && <p className="mx-auto mt-5 max-w-2xl text-lg opacity-85">{intro}</p>}
+      </div>
+    </section>
+  );
+}
+
+export function Section({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <section className={`mx-auto max-w-6xl px-5 py-16 ${className}`}>{children}</section>;
+}
+
+export function BookCta() {
+  const t = useSiteT();
+  return (
+    <section className="bg-secondary">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-14 text-center">
+        <h2 className="text-4xl">{t.ui.ctaTitle}</h2>
+        <p className="text-muted-foreground">{t.ui.ctaText}</p>
+        <Link to="/book" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90">{t.ui.book}</Link>
+      </div>
+    </section>
+  );
+}

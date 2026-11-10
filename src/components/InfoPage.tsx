@@ -1,0 +1,50 @@
+import type { ReactNode } from "react";
+import { BookCta, PageHero, Section } from "./Layout";
+
+export function InfoPage({ eyebrow, title, intro, image, children, cta = true }: {
+  eyebrow: string; title: string; intro?: string | undefined; image?: string | undefined; children: ReactNode; cta?: boolean;
+}) {
+  return (
+    <>
+      <PageHero eyebrow={eyebrow} title={title} intro={intro} image={image} />
+      <Section className="space-y-6 text-lg leading-relaxed [&_h2]:mt-10 [&_h2]:text-3xl [&_li]:ml-5 [&_li]:list-disc [&_p]:text-foreground/85">
+        {children}
+      </Section>
+      {cta && <BookCta />}
+    </>
+  );
+}
+
+export function Cards({ items }: { items: { title: string; text: string; meta?: string }[] }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {items.map((i) => (
+        <div key={i.title} className="rounded-lg border bg-card p-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-2xl">{i.title}</h3>
+            {i.meta && <span className="whitespace-nowrap text-sm font-semibold text-primary">{i.meta}</span>}
+          </div>
+          <p className="mt-2 text-base text-muted-foreground">{i.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+import { useSiteT } from "@/i18n/store";
+import type { InfoKey } from "@/i18n";
+
+/** Info page whose texts come from the selected language dictionary. */
+export function DictPage({ page, image, cta = true, before, after }: { page: InfoKey; image?: string | undefined; cta?: boolean; before?: ReactNode; after?: ReactNode }) {
+  const c = useSiteT().pages[page];
+  return (
+    <InfoPage eyebrow={c.eyebrow} title={c.title} intro={c.intro} image={image} cta={cta}>
+      {before}
+      {c.body?.map((p) => <p key={p}>{p}</p>)}
+      {c.cards && <Cards items={c.cards} />}
+      {c.sections?.map((s) => <div key={s.h}><h2>{s.h}</h2><p>{s.p}</p></div>)}
+      {after}
+      {c.note && <p>{c.note}</p>}
+    </InfoPage>
+  );
+}

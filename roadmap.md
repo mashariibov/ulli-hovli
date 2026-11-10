@@ -1,0 +1,11 @@
+# Roadmap
+- [x] Shared registration in top menu; verified designated owner manages additional admins.
+- [x] Admin panel: add page information/photos, edit headings/intros, search and reply to requests, SQL persistence and admin profiles.
+- [ ] Verify signed-in admin content/photo edits, replies and admin grants — waiting for designated owner to register and confirm email; role assignment is configured.
+- [x] Phase 1: English site, all pages, price calculator
+- [x] Phase 2: Save bookings (reference number), admin panel, statuses, guest approval link.
+- [ ] Phase 3: Telegram / email notifications — needs bot + domain from owner
+- [ ] Phase 4: RU, DE, FR, ES, UZ translations with separate URLs (in progress)
+- [ ] Redesign toward old Khorezm atmosphere — ask user to pick a direction
+- [ ] Phase 5: Online payment, Google Business / Tripadvisor
+- [ ] Real photos, address, phone, email from owner (placeholders used now)

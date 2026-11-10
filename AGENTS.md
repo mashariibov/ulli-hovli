@@ -1,0 +1,17 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+<!-- LOVABLE:END -->
+
+## Application architecture
+- Keep CMS page additions in public.page_content, accessed through the shared ContentProvider; existing editorial layouts remain intact.
+- Store private requests and messages in SQL with admin-only RLS; guest access uses unguessable request tokens and narrowly scoped SQL functions.
+- Roles live only in user_roles; a verified-email lifecycle trigger grants the designated owner, and owner-checked SQL functions manage other admins, never signup metadata.
+- Photos use private site-images storage; public signing only accepts paths from published page_content, because public buckets are blocked.
+- Admin routes live under the client-only authenticated layout; private handlers validate authentication independently.

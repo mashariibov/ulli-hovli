@@ -5,7 +5,9 @@
 - [x] Remix cleanup: this copy's database has the tables but the signup step that hands the main administrator their access is missing — needs the owner's go-ahead and confirmation of the owner email.
 - [x] Phase 1: English site, all pages, price calculator
 - [x] Phase 2: Save bookings (reference number), admin panel, statuses, guest approval link.
-- [ ] Phase 3: Telegram / email notifications — needs bot + domain from owner
+- [x] Guest private-link chat redesigned + translated into 6 languages
+- [x] Phase 3a: Telegram admin notifications for new bookings and guest messages
+- [ ] Phase 3b: Email notifications — needs a domain from owner
 - [ ] Phase 4: RU, DE, FR, ES, UZ translations with separate URLs (in progress)
 - [ ] Redesign toward old Khorezm atmosphere — ask user to pick a direction
 - [ ] Phase 5: Online payment, Google Business / Tripadvisor

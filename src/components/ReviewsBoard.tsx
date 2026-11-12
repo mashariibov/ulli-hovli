@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { useSiteLang } from "@/i18n/store";
 import { Button } from "@/components/ui/button";
+import { publicReviews, type PublicReview } from "@/lib/reviews.functions";
 
 const EN = { write: "", name: "", text: "", photos: "", send: "", login: "", empty: "", ok: "", del: "" };
 const L: Record<string, typeof EN> = {
@@ -18,16 +19,17 @@ const L: Record<string, typeof EN> = {
   es: { write: "Comparte tu experiencia", name: "Tu nombre", text: "Tu reseña", photos: "Añadir fotos (hasta 5)", send: "Publicar", login: "Inicia sesión para opinar", empty: "Aún no hay reseñas.", ok: "¡Gracias! Reseña publicada.", del: "Eliminar" },
 };
 
-type Review = { id: string; user_id: string; author_name: string; rating: number; body: string; images: string[]; created_at: string; urls: string[] };
+type Review = PublicReview;
 
 async function loadReviews(): Promise<Review[]> {
-  const { data, error } = await supabase.from("reviews").select("*").order("created_at", { ascending: false }).limit(100);
+  return publicReviews();
+}
+
+// Database rules only return the signed-in user's own reviews (or all for admins), so this lists what they may delete.
+async function loadDeletableIds(): Promise<string[]> {
+  const { data, error } = await supabase.from("reviews").select("id");
   if (error) throw error;
-  return Promise.all((data ?? []).map(async (r) => {
-    const paths = (r.images as string[]) ?? [];
-    const urls = paths.length ? ((await supabase.storage.from("site-images").createSignedUrls(paths, 3600)).data ?? []).map((s) => s.signedUrl).filter(Boolean) as string[] : [];
-    return { ...r, images: paths, urls } as Review;
-  }));
+  return (data ?? []).map((r) => r.id);
 }
 
 export function ReviewsBoard() {
@@ -35,6 +37,7 @@ export function ReviewsBoard() {
   const qc = useQueryClient();
   const { data: account } = useAccount();
   const { data: reviews = [] } = useQuery({ queryKey: ["reviews"], queryFn: loadReviews });
+  const { data: deletable = [] } = useQuery({ queryKey: ["reviews", "deletable", account?.user.id ?? null], queryFn: loadDeletableIds, enabled: !!account });
   const [rating, setRating] = useState(5);
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
@@ -118,7 +121,7 @@ export function ReviewsBoard() {
                   {r.urls.map((u) => <img key={u} src={u} alt="" onClick={() => setZoom(u)} className="h-24 w-24 cursor-zoom-in rounded-md object-cover" />)}
                 </div>
               )}
-              {account && (account.user.id === r.user_id || account.isAdmin) && (
+              {account && deletable.includes(r.id) && (
                 <button onClick={() => remove(r.id)} className="mt-3 text-sm text-destructive underline">{t.del}</button>
               )}
             </article>

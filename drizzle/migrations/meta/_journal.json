@@ -8,6 +8,13 @@
       "when": 1794313006529,
       "tag": "0000_attach_owner_bootstrap_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794483547774,
+      "tag": "0001_restrict_review_reads",
+      "breakpoints": true
     }
   ]
 }

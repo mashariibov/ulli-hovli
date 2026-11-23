@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import heroImg from "@/assets/about-image-webp.webp.asset.json";
+import heroImg from "@/assets/ulli-hovli-gate.webp.asset.json";
 import pillA from "@/assets/about-image-png.webp.asset.json";
 import pillB from "@/assets/food-real.png.asset.json";
 import portrait from "@/assets/about-image-2-webp.webp.asset.json";
@@ -86,13 +86,13 @@ function Index() {
       <section ref={heroRef} className="relative h-[calc(100svh-73px)] min-h-[520px] overflow-hidden">
         <div className="absolute inset-0" style={{ transform: `translateY(${p * 0.32 * 300}px)` }}>
           <img src={heroImg.url} alt="Clay walls and gate of the Ulli Hovli fortress"
-            className={`h-full w-full object-cover transition-transform duration-[2200ms] ease-out ${loaded ? "scale-100" : "scale-[1.06]"}`}
+            className={`h-full w-full object-cover object-[50%_28%] transition-transform duration-[2200ms] ease-out ${loaded ? "scale-100" : "scale-[1.06]"}`}
             style={{ filter: `blur(${p * 6}px)` }} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-foreground/45 via-foreground/10 to-transparent" />
-        <div className="relative z-10 mx-auto pt-[12vh] text-center text-background">
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 via-foreground/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-28 z-10 mx-auto text-center text-background">
           <p className={`ed-label text-background/90 transition-all duration-700 ${loaded ? "opacity-100" : "-translate-y-2 opacity-0"}`}>{t.eyebrow}</p>
-          <h1 className="ed-display mt-4 text-[17vw] leading-[0.8] md:text-[11vw]"><Letters text={title} on={loaded} step={95} /></h1>
+          <h1 className="ed-display mt-4 text-[15vw] leading-[0.8] md:text-[8vw]"><Letters text={title} on={loaded} step={95} /></h1>
         </div>
         <div className="absolute inset-x-0 bottom-10 z-10 flex flex-wrap justify-center gap-3">
           <Link to="/book" className={`ed-btn ed-btn-solid transition-all duration-700 delay-1000 ${loaded ? "opacity-100" : "translate-y-4 opacity-0"}`}>{t.book} →</Link>

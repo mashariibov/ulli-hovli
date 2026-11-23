@@ -5,11 +5,25 @@ import { de } from "./de";
 import { fr } from "./fr";
 import { es } from "./es";
 import { uz } from "./uz";
+import { tk as tk_ } from "./tk";
+import { tr as tr_ } from "./tr";
+import { ar as ar_ } from "./ar";
+import { zh as zh_ } from "./zh";
+import { ja as ja_ } from "./ja";
+import { ko as ko_ } from "./ko";
+import { it as it_ } from "./it";
+import { kk as kk_ } from "./kk";
+import { hi as hi_ } from "./hi";
+import { fa as fa_ } from "./fa";
+import { pl as pl_ } from "./pl";
+import { nl as nl_ } from "./nl";
+import { pt as pt_ } from "./pt";
+import { id as id_ } from "./id";
 
-export const LANGS = ["en", "ru", "de", "fr", "es", "uz"] as const;
+export const LANGS = ["en", "ru", "de", "fr", "es", "uz", "tk", "tr", "ar", "zh", "ja", "ko", "it", "kk", "hi", "fa", "pl", "nl", "pt", "id"] as const;
 export type Lang = (typeof LANGS)[number];
-export const DICTS: Record<Lang, Dict> = { en, ru, de, fr, es, uz };
-const OG_LOCALE: Record<Lang, string> = { en: "en_US", ru: "ru_RU", de: "de_DE", fr: "fr_FR", es: "es_ES", uz: "uz_UZ" };
+export const DICTS: Record<Lang, Dict> = { en, ru, de, fr, es, uz, tk: tk_, tr: tr_, ar: ar_, zh: zh_, ja: ja_, ko: ko_, it: it_, kk: kk_, hi: hi_, fa: fa_, pl: pl_, nl: nl_, pt: pt_, id: id_ };
+const OG_LOCALE: Record<Lang, string> = { en: "en_US", ru: "ru_RU", de: "de_DE", fr: "fr_FR", es: "es_ES", uz: "uz_UZ", tk: "tk_TM", tr: "tr_TR", ar: "ar_AR", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", it: "it_IT", kk: "kk_KZ", hi: "hi_IN", fa: "fa_IR", pl: "pl_PL", nl: "nl_NL", pt: "pt_PT", id: "id_ID" };
 export const SITE_URL = "https://ullihovli.lovable.app";
 
 export const PAGE_PATHS = {
@@ -19,6 +33,8 @@ export const PAGE_PATHS = {
 } as const;
 export type PageKey = keyof typeof PAGE_PATHS;
 export type InfoKey = Exclude<PageKey, "home" | "book">;
+
+export const RTL_LANGS: readonly Lang[] = ["ar", "fa"];
 
 export function isLang(v: unknown): v is Lang {
   return typeof v === "string" && (LANGS as readonly string[]).includes(v);

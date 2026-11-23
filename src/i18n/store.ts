@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { LANGS, type Lang } from "./index";
+import { LANGS, RTL_LANGS, type Lang } from "./index";
 
 const KEY = "uh-lang";
 const listeners = new Set<() => void>();
@@ -13,6 +13,7 @@ function read(): Lang {
 export function setLang(l: Lang) {
   window.localStorage.setItem(KEY, l);
   document.documentElement.lang = l;
+  document.documentElement.dir = RTL_LANGS.includes(l) ? "rtl" : "ltr";
   listeners.forEach((f) => f());
 }
 

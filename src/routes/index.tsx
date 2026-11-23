@@ -11,6 +11,7 @@ import { useMoney } from "@/lib/currency";
 import { usePageContent } from "@/components/Content";
 import { useSiteLang } from "@/i18n/store";
 import { EDITORIAL } from "@/i18n/editorial";
+import { HistoryStory } from "@/components/HistoryStory";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Things to do near Khiva", "Step into the world of Turkmen soldiers near Khiva: fortress & museum, archery, horse and camel rides, crafts, Turkmen and Uzbek cuisine."),
@@ -101,7 +102,7 @@ function Index() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background to-transparent" style={{ height: `${34 + p * 66}%`, opacity: 0.4 + p * 0.6 }} />
       </section>
 
-
+      <HistoryStory />
 
       <section ref={stRef} className="flex min-h-[90vh] flex-col items-center justify-center px-5 py-24 text-center">
         <p className="ed-label text-primary">{t.stLabel}</p>

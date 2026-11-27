@@ -12,3 +12,6 @@
 - [ ] Redesign toward old Khorezm atmosphere — ask user to pick a direction
 - [ ] Phase 5: Online payment, Google Business / Tripadvisor
 - [ ] Real photos, address, phone, email from owner (placeholders used now)
+- [x] All 20 languages: header sign-in, login/register, password reset, account page and home history section
+- [x] Admin page text auto-translated into 20 languages on save
+- [ ] Verify admin save → translation in the live admin panel (needs owner sign-in)

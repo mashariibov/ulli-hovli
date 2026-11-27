@@ -50,3 +50,18 @@ export const publicContent = createServerFn({method:'GET'}).handler(async()=>{
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
  return Promise.all(rows.map(async row=>({...row,images:await Promise.all((Array.isArray(row.images)?row.images:[]).map(async raw=>{const item=raw as {path?:string;alt?:string};if(!item.path)return {url:'',alt:''};const {data}=await supabaseAdmin.storage.from('site-images').createSignedUrl(item.path,3600);return {url:data?.signedUrl??'',alt:item.alt??''};}))})));
 });
+/** Admin-only: auto-translates a saved page into every site language so visitors see it in their chosen language. */
+export const translatePage = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((d:{slug:string})=>({slug:String(d.slug).slice(0,40)})).handler(async({data,context})=>{
+ const {data:isAdmin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
+ if(!isAdmin) throw new Error('Admin access required');
+ const {data:row,error}=await context.supabase.from('page_content').select('*').eq('slug',data.slug).maybeSingle();
+ if(error||!row) throw new Error('Page not found');
+ const images=(Array.isArray(row.images)?row.images:[]) as {alt?:string}[];
+ const {translatePageText}=await import('./translate.server');
+ try{
+  const translations=await translatePageText({title:row.title,intro:row.intro,body:row.body,alts:images.map(i=>i.alt??'')});
+  const {error:upErr}=await context.supabase.from('page_content').update({translations}).eq('slug',data.slug);
+  if(upErr) throw upErr;
+  return {ok:true,count:Object.keys(translations).length};
+ }catch(e){console.error('translatePage failed',e);return {ok:false,count:0};}
+});

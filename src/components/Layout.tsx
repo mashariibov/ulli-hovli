@@ -1,6 +1,7 @@
 import { LangSwitcher } from "@/components/LangSwitcher";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { useSiteT, useSiteLang } from "@/i18n/store";
+import { UI } from "@/i18n/ui";
 const navKey = (to: string) => to.slice(1) as keyof ReturnType<typeof useSiteT>["nav"];
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -16,6 +17,7 @@ import { UserRound, Menu, X, LogOut } from "lucide-react";
 export function Header() {
   const [open, setOpen] = useState(false);
   const t = useSiteT();
+  const lang = useSiteLang();
   const {data:account} = useAccount();
   const queryClient=useQueryClient();
   const navigate=useNavigate();
@@ -39,7 +41,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <LangSwitcher />
           <CurrencySwitcher />
-          {!account ? <Button asChild variant="outline"><Link to="/auth"><UserRound/><span>Kirish</span></Link></Button> : <><Button asChild variant="outline"><Link to={account.isAdmin?"/admin":"/account"}><UserRound/>{account.isAdmin?'Admin':'Hisob'}</Link></Button><Button variant="ghost" size="icon" aria-label="Chiqish" onClick={signOut}><LogOut/></Button></>}
+          {!account ? <Button asChild variant="outline"><Link to="/auth"><UserRound/><span>{UI[lang].nav.signIn}</span></Link></Button> : <><Button asChild variant="outline"><Link to={account.isAdmin?"/admin":"/account"}><UserRound/>{account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}</Link></Button><Button variant="ghost" size="icon" aria-label={UI[lang].nav.signOut} onClick={signOut}><LogOut/></Button></>}
           <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</Button>
         </div>
       </div>
@@ -84,8 +86,7 @@ export function Footer() {
 }
 
 export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string | undefined; image?: string | undefined }) {
-  const cms = usePageContent();
-  const content = useSiteLang() === "en" ? cms : null;
+  const content = usePageContent();
   title = content?.title || title;
   intro = content?.intro || intro;
   return (

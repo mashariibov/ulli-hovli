@@ -16,3 +16,5 @@
 - Photos use private site-images storage; public signing only accepts paths from published page_content or a review author's own reviews/<user_id>/ folder, because public buckets are blocked. Public review lists come from a server function that omits user_id; the reviews table itself is owner/admin-readable only.
 - Admin routes live under the client-only authenticated layout; private handlers validate authentication independently.
 - This project's migration history starts empty and the database schema predates it: never regenerate a baseline with drizzle-kit pull/generate. Record changes as new numbered migrations only, and read the live database (not migration files) for current schema truth.
+- Static UI text added outside the main dictionaries lives in src/i18n/ui.ts for all 20 languages; never hardcode visitor-facing strings in one language.
+- Admin page text is written in any language and auto-translated on save (translatePage → page_content.translations); visitors see localizeRow output, falling back to the original text.

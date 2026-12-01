@@ -1,6 +1,7 @@
-import { useSiteLang } from "@/i18n/store";
+import { useSiteLang, useSiteText } from "@/i18n/store";
 import { DICTS } from "@/i18n";
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { pageHead } from "@/lib/site";
 import { usePageContent } from "@/components/Content";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/gallery")({
 const photos = [a, b, c, d, e, f, g, h].map((p) => p.url);
 
 function Page() {
+  const text = useSiteText();
   const content = usePageContent();
   const [open, setOpen] = useState<string | null>(null);
   const lang = useSiteLang(); const t = DICTS[lang];
@@ -32,19 +34,19 @@ function Page() {
       </div>
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="mx-auto mb-10 max-w-2xl rounded-3xl border border-border/40 bg-background/30 p-8 text-center shadow-xl backdrop-blur-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Gallery</p>
-          <h1 className="mt-2 font-serif text-4xl md:text-5xl">{lang === "en" ? (content?.title || "Moments at Ulli Hovli") : t.pages.gallery.title}</h1>
-          <p className="mt-3 text-muted-foreground">{content?.intro || "Real photos from the fortress — its clay walls, crafts, animals and guests."}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{t.pages.gallery.eyebrow}</p>
+          <h1 className="mt-2 font-serif text-4xl md:text-5xl">{content?.title || t.pages.gallery.title}</h1>
+          <p className="mt-3 text-muted-foreground">{content?.intro || t.pages.gallery.intro || text("Real photos from the fortress — its clay walls, crafts, animals and guests.")}</p>
         </div>
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {photos.map((src, i) => (
-            <button
+            <Button variant="ghost"
               key={src}
               onClick={() => setOpen(src)}
-              className="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-border/40 bg-background/20 p-1.5 shadow-lg backdrop-blur-md transition hover:-translate-y-1"
+              className="h-auto p-0 group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-border/40 bg-background/20 p-1.5 shadow-lg backdrop-blur-md transition hover:-translate-y-1"
             >
-              <img src={src} alt={`Ulli Hovli photo ${i + 1}`} loading="lazy" className="h-auto w-full rounded-xl" />
-            </button>
+              <img src={src} alt={`${text("Ulli Hovli photo")} ${i + 1}`} loading="lazy" className="h-auto w-full rounded-xl" />
+            </Button>
           ))}
         </div>
       </div>

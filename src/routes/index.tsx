@@ -6,15 +6,15 @@ import pillB from "@/assets/food-real.png.asset.json";
 import portrait from "@/assets/about-image-2-webp.webp.asset.json";
 import { BookCta, Section } from "@/components/Layout";
 import { pageHead } from "@/lib/site";
-import { SERVICES, formatUZS } from "@/lib/pricing";
-import { useMoney } from "@/lib/currency";
+import { SERVICES } from "@/lib/pricing";
+import { useMoney, useCurrency, formatPriceText } from "@/lib/currency";
 import { usePageContent } from "@/components/Content";
-import { useSiteLang } from "@/i18n/store";
+import { useSiteLang, useSiteT, useSiteText } from "@/i18n/store";
 import { EDITORIAL } from "@/i18n/editorial";
 import { HistoryStory } from "@/components/HistoryStory";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Things to do near Khiva", "Step into the world of Turkmen soldiers near Khiva: fortress & museum, archery, horse and camel rides, crafts, Turkmen and Uzbek cuisine."),
+  head: () => pageHead("Things to do near Khiva", "Step into the world of Turkmen soldiers near Khiva: fortress & museum, archery, horse and camel rides, crafts, Turkmen and Uzbek cuisine.", heroImg.url),
   component: Index,
 });
 
@@ -56,7 +56,10 @@ function Pill({ src, on, delay }: { src: string; on: boolean; delay: number }) {
 }
 
 function Index() {
+  const currency = useCurrency();
   const money = useMoney();
+  const site = useSiteT();
+  const text = useSiteText();
   const content = usePageContent();
   const t = EDITORIAL[useSiteLang()];
   const heroRef = useRef<HTMLElement>(null);
@@ -86,7 +89,7 @@ function Index() {
     <div className="ed-paper">
       <section ref={heroRef} className="relative h-[calc(100svh-73px)] min-h-[520px] overflow-hidden">
         <div className="absolute inset-0" style={{ transform: `translateY(${p * 0.32 * 300}px)` }}>
-          <img src={heroImg.url} alt="Clay walls and gate of the Ulli Hovli fortress"
+          <img src={heroImg.url} alt={text("Clay walls and gate of the Ulli Hovli fortress")}
             className={`h-full w-full object-cover object-[50%_28%] transition-transform duration-[2200ms] ease-out ${loaded ? "scale-100" : "scale-[1.06]"}`}
             style={{ filter: `blur(${p * 6}px)` }} />
         </div>
@@ -130,33 +133,33 @@ function Index() {
             <dl className="mt-8">
               {t.rows.map(([k, v], i) => (
                 <div key={k} className={`flex justify-between gap-4 border-b border-foreground/15 py-3 text-sm transition-opacity duration-700 ${fOn ? "opacity-100" : "opacity-0"}`} style={{ transitionDelay: `${500 + i * 120}ms` }}>
-                  <dt>{k}</dt><dd className="text-right text-primary">{v}</dd>
+                  <dt>{k}</dt><dd className="text-right text-primary">{formatPriceText(v, currency)}</dd>
                 </div>
               ))}
             </dl>
             <Link to="/experiences" className="ed-btn mt-8">{t.explore} →</Link>
           </div>
           <div className={`ed-wipe aspect-[2/3] overflow-hidden ${fOn ? "is-on" : ""}`}>
-            <img src={portrait.url} alt="Museum room inside Ulli Hovli" className="h-full w-full object-cover" loading="lazy" />
+            <img src={portrait.url} alt={text("Museum room inside Ulli Hovli")} className="h-full w-full object-cover" loading="lazy" />
           </div>
         </div>
       </section>
 
       <section className="bg-foreground text-background">
         <Section>
-          <h2 className="ed-display text-4xl">Prices</h2>
+          <h2 className="ed-display text-4xl">{site.home.pricesH}</h2>
           <div className="mt-8 grid gap-px overflow-hidden bg-background/15 md:grid-cols-2">
             {SERVICES.map((s) => (
               <div key={s.id} className="flex items-baseline justify-between gap-4 bg-foreground p-5">
                 <div>
-                  <p className="font-display text-xl">{s.name}</p>
-                  <p className="text-sm opacity-60">{s.description}</p>
+                  <p className="font-display text-xl">{site.services[s.id]?.name ?? s.name}</p>
+                  <p className="text-sm opacity-60">{site.services[s.id]?.description ?? s.description}</p>
                 </div>
-                <p className="whitespace-nowrap text-gold">{money(s.price)}<span className="text-xs opacity-70"> / {s.unit}</span></p>
+                <p className="whitespace-nowrap text-gold">{money(s.price)}<span className="text-xs opacity-70"> / {s.unit === "person" ? site.ui.person : site.ui.order}</span></p>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm opacity-60">Meals 100 000–150 000 UZS per person. Guesthouse from 300 000 UZS per room/night.</p>
+          <p className="mt-4 text-sm opacity-60">{site.home.pricesNote}</p>
         </Section>
       </section>
       <BookCta />

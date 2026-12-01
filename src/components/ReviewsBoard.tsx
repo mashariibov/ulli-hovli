@@ -5,19 +5,9 @@ import { toast } from "sonner";
 import { Star, ImagePlus, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
-import { useSiteLang } from "@/i18n/store";
+import { useSiteText } from "@/i18n/store";
 import { Button } from "@/components/ui/button";
 import { publicReviews, type PublicReview } from "@/lib/reviews.functions";
-
-const EN = { write: "", name: "", text: "", photos: "", send: "", login: "", empty: "", ok: "", del: "" };
-const L: Record<string, typeof EN> = {
-  en: { write: "Share your experience", name: "Your name", text: "Your review", photos: "Add photos (up to 5)", send: "Publish review", login: "Sign in to leave a review", empty: "No reviews yet — be the first.", ok: "Thank you! Your review is published.", del: "Delete" },
-  uz: { write: "Taassurotingiz bilan bo'lishing", name: "Ismingiz", text: "Fikringiz", photos: "Rasm qo'shish (5 tagacha)", send: "Fikrni yuborish", login: "Fikr qoldirish uchun tizimga kiring", empty: "Hali fikrlar yo'q — birinchi bo'ling.", ok: "Rahmat! Fikringiz joylandi.", del: "O'chirish" },
-  ru: { write: "Поделитесь впечатлениями", name: "Ваше имя", text: "Ваш отзыв", photos: "Добавить фото (до 5)", send: "Опубликовать", login: "Войдите, чтобы оставить отзыв", empty: "Отзывов пока нет — будьте первым.", ok: "Спасибо! Отзыв опубликован.", del: "Удалить" },
-  de: { write: "Teilen Sie Ihre Erfahrung", name: "Ihr Name", text: "Ihre Bewertung", photos: "Fotos hinzufügen (bis 5)", send: "Veröffentlichen", login: "Anmelden, um zu bewerten", empty: "Noch keine Bewertungen.", ok: "Danke! Veröffentlicht.", del: "Löschen" },
-  fr: { write: "Partagez votre expérience", name: "Votre nom", text: "Votre avis", photos: "Ajouter des photos (max 5)", send: "Publier", login: "Connectez-vous pour laisser un avis", empty: "Aucun avis pour l'instant.", ok: "Merci ! Avis publié.", del: "Supprimer" },
-  es: { write: "Comparte tu experiencia", name: "Tu nombre", text: "Tu reseña", photos: "Añadir fotos (hasta 5)", send: "Publicar", login: "Inicia sesión para opinar", empty: "Aún no hay reseñas.", ok: "¡Gracias! Reseña publicada.", del: "Eliminar" },
-};
 
 type Review = PublicReview;
 
@@ -33,7 +23,8 @@ async function loadDeletableIds(): Promise<string[]> {
 }
 
 export function ReviewsBoard() {
-  const t = (L[useSiteLang()] ?? L["en"]) as typeof EN;
+  const text = useSiteText();
+  const t = {write: text("Share your experience"),name: text("Your name"),text: text("Your review"),photos: text("Add photos (up to 5)"),send: text("Publish review"),login: text("Sign in to leave a review"),empty: text("No reviews yet \u2014 be the first."),ok: text("Thank you! Your review is published."),del: text("Delete")};
   const qc = useQueryClient();
   const { data: account } = useAccount();
   const { data: reviews = [] } = useQuery({ queryKey: ["reviews"], queryFn: loadReviews });
@@ -57,7 +48,7 @@ export function ReviewsBoard() {
         if (error) throw error;
         paths.push(p);
       }
-      const { error } = await supabase.from("reviews").insert({ rating, body: body.trim(), author_name: name.trim() || account.user.email?.split("@")[0] || "Guest", images: paths });
+      const { error } = await supabase.from("reviews").insert({ rating, body: body.trim(), author_name: name.trim() || account.user.email?.split("@")[0] || text("Guest"), images: paths });
       if (error) throw error;
       setBody(""); setFiles([]); setRating(5);
       toast.success(t.ok);

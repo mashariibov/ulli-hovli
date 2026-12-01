@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { useMemo } from "react";
+import { useCurrency, formatContentPrices } from "@/lib/currency";
 import { LANGS, RTL_LANGS, type Lang } from "./index";
 
 const KEY = "uh-lang";
@@ -27,7 +29,26 @@ export function useSiteLang(): Lang {
 }
 
 import { DICTS } from "./index";
+import { PAGE_UI } from "./ui";
 /** Dictionary for the chosen site language. */
 export function useSiteT() {
-  return DICTS[useSiteLang()];
+  const lang = useSiteLang();
+  const currency = useCurrency();
+  return useMemo(() => formatContentPrices(localizeKnownCopy(DICTS[lang], PAGE_UI[lang], DICTS[lang].ui.person, DICTS[lang].ui.order), currency), [lang, currency]);
+}
+
+/** Translate editorial text not covered by the main page dictionaries. */
+export function useSiteText() {
+  const lang = useSiteLang();
+  return (source: string, variables: Record<string, string | number> = {}) => {
+    const translated = PAGE_UI[lang][source] ?? source;
+    return translated.replace(/\{(\w+)\}/g, (placeholder, key: string) => String(variables[key] ?? placeholder));
+  };
+}
+
+function localizeKnownCopy<T>(value: T, translations: Record<string, string>, person: string, order: string): T {
+  if (typeof value === "string") return (translations[value] ?? value.replace(/ \/ person/g, ` / ${person}`).replace(/ \/ booking/g, ` / ${order}`)) as T;
+  if (Array.isArray(value)) return value.map((item: unknown) => localizeKnownCopy(item, translations, person, order)) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizeKnownCopy(item, translations, person, order)])) as T;
+  return value;
 }

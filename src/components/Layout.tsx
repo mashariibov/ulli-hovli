@@ -1,6 +1,6 @@
 import { LangSwitcher } from "@/components/LangSwitcher";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
-import { useSiteT, useSiteLang } from "@/i18n/store";
+import { useSiteT, useSiteLang, useSiteText } from "@/i18n/store";
 import { UI } from "@/i18n/ui";
 const navKey = (to: string) => to.slice(1) as keyof ReturnType<typeof useSiteT>["nav"];
 import { Link } from "@tanstack/react-router";
@@ -16,6 +16,7 @@ import { UserRound, Menu, X, LogOut } from "lucide-react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const text = useSiteText();
   const t = useSiteT();
   const lang = useSiteLang();
   const {data:account} = useAccount();
@@ -26,7 +27,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
         <Link to="/" className="font-display text-2xl font-semibold text-foreground">
-          Ulli Hovli <span className="text-primary">·</span> <span className="text-sm font-sans uppercase tracking-[0.2em] text-muted-foreground">Turkmen Fortress</span>
+          Ulli Hovli <span className="text-primary">·</span> <span className="text-sm font-sans uppercase tracking-[0.2em] text-muted-foreground">{text("Turkmen Fortress")}</span>
         </Link>
         <nav className="hidden items-center gap-4 xl:flex">
           {NAV.map((n) => (
@@ -42,7 +43,7 @@ export function Header() {
           <LangSwitcher />
           <CurrencySwitcher />
           {!account ? <Button asChild variant="outline"><Link to="/auth"><UserRound/><span>{UI[lang].nav.signIn}</span></Link></Button> : <><Button asChild variant="outline"><Link to={account.isAdmin?"/admin":"/account"}><UserRound/>{account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}</Link></Button><Button variant="ghost" size="icon" aria-label={UI[lang].nav.signOut} onClick={signOut}><LogOut/></Button></>}
-          <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</Button>
+          <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label={open ? t.ui.close : t.ui.menu}>{open?<X/>:<Menu/>}</Button>
         </div>
       </div>
       {open && (

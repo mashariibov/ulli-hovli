@@ -11,5 +11,5 @@ export const Route = createFileRoute("/contact")({
 
 function Page() {
   const t = useSiteT();
-  return <DictPage page="contact" before={<><p><strong>{t.ui.addressLabel}:</strong> {SITE.address}</p><p><strong>{t.ui.phone}:</strong> {SITE.phone}</p><p><strong>{t.ui.email}:</strong> {SITE.email}</p></>} />;
+  return <DictPage page="contact" before={<><p><strong>{t.ui.addressLabel}:</strong> {t.ui.address}</p><p><strong>{t.ui.phone}:</strong> {SITE.phone}</p><p><strong>{t.ui.email}:</strong> {SITE.email}</p></>} />;
 }

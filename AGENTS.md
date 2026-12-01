@@ -18,3 +18,4 @@
 - This project's migration history starts empty and the database schema predates it: never regenerate a baseline with drizzle-kit pull/generate. Record changes as new numbered migrations only, and read the live database (not migration files) for current schema truth.
 - Static UI text added outside the main dictionaries lives in src/i18n/ui.ts for all 20 languages; never hardcode visitor-facing strings in one language.
 - Admin page text is written in any language and auto-translated on save (translatePage → page_content.translations); visitors see localizeRow output, falling back to the original text.
+- Format visitor prices through the shared currency helper, including dictionary prose and localized CMS text; never convert persisted booking amounts or media URLs.

@@ -3,11 +3,12 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState, type ReactNode, type FormEvent } from "react";
 import { PageHero, Section } from "@/components/Layout";
 import { pageHead } from "@/lib/site";
-import { useSiteT } from "@/i18n/store";
+import { useSiteT, useSiteText } from "@/i18n/store";
 import { submitBooking } from "@/lib/admin.functions";
 import { bookingSchema } from "@/lib/admin-schema";
 import { Button } from "@/components/ui/button";
-import { MEALS, SERVICES, TRANSPORT_ROUTES, calculateQuote, formatUZS } from "@/lib/pricing";
+import { MEALS, SERVICES, TRANSPORT_ROUTES, calculateQuote, GUESTHOUSE } from "@/lib/pricing";
+import { LANGS, DICTS } from "@/i18n";
 import { useMoney } from "@/lib/currency";
 
 export const Route = createFileRoute("/book")({
@@ -23,6 +24,7 @@ function F({ label, children }: { label: string; children: ReactNode }) {
 
 function Book() {
   const money = useMoney();
+  const text = useSiteText();
   const saveBooking = useServerFn(submitBooking);
   const t = useSiteT(); const b = t.bookPage;
   const [busy, setBusy] = useState(false);
@@ -48,11 +50,11 @@ function Book() {
     e.preventDefault();
     setBusy(true); setError("");
     try { setSaved(await saveBooking({data:bookingSchema.parse(f)})); }
-    catch { setError("Unable to save your request. Check your details and try again."); }
+    catch { setError(text("Unable to save your request. Check your details and try again.")); }
     finally { setBusy(false); }
   };
 
-  if(saved) return <Section className="space-y-5"><h1 className="text-5xl">Request received</h1><p className="text-xl">{saved.reference}</p><p>This is not a confirmed booking. We will check availability and send the final price here.</p><Button asChild><Link to="/request/$token" params={{token:saved.access_token}}>View request & messages</Link></Button><p className="text-sm text-muted-foreground">Keep your private request link to view replies and approve the final price.</p></Section>;
+  if(saved) return <Section className="space-y-5"><h1 className="text-5xl">{text("Request received")}</h1><p className="text-xl">{saved.reference}</p><p>{text("This is not a confirmed booking. We will check availability and send the final price here.")}</p><Button asChild><Link to="/request/$token" params={{token:saved.access_token}}>{text("View request & messages")}</Link></Button><p className="text-sm text-muted-foreground">{text("Keep your private request link to view replies and approve the final price.")}</p></Section>;
 
   return (
     <>
@@ -112,12 +114,12 @@ function Book() {
             <F label={b.email}><input required type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} /></F>
             <F label={b.phone}><input required className={field} value={f.phone} onChange={(e) => set("phone", e.target.value)} /></F>
             <F label={b.prefLang}><select className={field} value={f.language} onChange={(e) => set("language", e.target.value)}>
-              {["English", "Русский", "Deutsch", "Français", "Español", "O‘zbekcha"].map((l) => <option key={l}>{l}</option>)}
+              {LANGS.map((l) => <option key={l} value={DICTS[l].langName}>{DICTS[l].langName}</option>)}
             </select></F>
             <div className="sm:col-span-2"><F label={b.notes}><textarea rows={4} className={field} value={f.notes} onChange={(e) => set("notes", e.target.value)} /></F></div>
           </fieldset>
 
-          <Button disabled={busy} type="submit" className="h-14 w-full text-lg">{busy ? "Sending…" : b.submit}</Button>
+          <Button disabled={busy} type="submit" className="h-14 w-full text-lg">{busy ? text("Sending…") : b.submit}</Button>
           {error && <p role="alert" className="text-destructive">{error}</p>}
           <p className="text-sm text-muted-foreground">{b.disclaimer}</p>
         </form>
@@ -125,9 +127,10 @@ function Book() {
         <aside className="h-fit rounded-lg bg-night p-6 text-night-foreground lg:sticky lg:top-24">
           <h2 className="text-3xl">{b.estimate}</h2>
           <p className="text-sm opacity-60">{people} {b.guests}</p>
+          <p className="mt-2 text-xs opacity-60">{text("Approximate exchange rates; final prices are confirmed in UZS.")}</p>
           <ul className="mt-5 space-y-2 text-sm">
             {quote.lines.length === 0 && <li className="opacity-60">{b.empty}</li>}
-            {quote.lines.map((l) => <li key={l.label} className="flex justify-between gap-3"><span>{l.label}</span><span>{money(l.amount)}</span></li>)}
+            {quote.lines.map((l) => <li key={l.label} className="flex justify-between gap-3"><span>{t.services[l.id]?.name ?? t.meals[l.id] ?? l.label}{l.qty > 1 ? ` × ${l.qty}` : ""}</span><span>{money(l.amount)}</span></li>)}
           </ul>
           <div className="mt-5 flex justify-between border-t border-night-foreground/20 pt-4 font-display text-2xl">
             <span>{b.total}</span><span className="text-gold">{money(quote.total)}</span>
@@ -135,7 +138,8 @@ function Book() {
           {quote.pending.length > 0 && (
             <div className="mt-5 space-y-2 rounded-md bg-night-foreground/10 p-3 text-xs">
               <p className="font-semibold uppercase tracking-wider text-gold">{b.pendingH}</p>
-              {quote.pending.map((p) => <p key={p}>{p}</p>)}
+              {f.rooms > 0 && f.nights > 0 && <p>{text("Guesthouse estimate: {amount} ({rooms} room(s), {nights} night(s)) — subject to availability", {amount: money((GUESTHOUSE[f.roomGuests] ?? 0) * f.rooms * f.nights), rooms: f.rooms, nights: f.nights})}</p>}
+              {f.transport !== TRANSPORT_ROUTES[0] && <p>{text("Transport ({route}) — price confirmed by administration", {route: t.transportRoutes[TRANSPORT_ROUTES.indexOf(f.transport)] ?? f.transport})}</p>}
             </div>
           )}
         </aside>

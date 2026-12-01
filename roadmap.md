@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Complete all pictured visitor pages in 20 languages and display all prices in eight selected currencies.
 - [x] Shared registration in top menu; verified designated owner manages additional admins.
 - [x] Admin panel: add page information/photos, edit headings/intros, search and reply to requests, SQL persistence and admin profiles.
 - [ ] Verify signed-in admin content/photo edits, replies and admin grants — waiting for designated owner to register and confirm email; role assignment is configured.

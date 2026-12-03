@@ -1669,3 +1669,367 @@ export const PAGE_UI: Record<Lang, Record<string, string>> = {
     "Included in entry": "Termasuk dalam tiket masuk"
   }
 };
+
+/** Additional bookable activities, shared by selection and quote labels. */
+export const BOOKING_SERVICE_NAMES: Record<Lang, Record<string, { name: string; description: string }>> = {
+  "en": {
+    "pottery": {
+      "name": "Pottery workshop",
+      "description": ""
+    },
+    "archery": {
+      "name": "Archery",
+      "description": ""
+    },
+    "bread": {
+      "name": "Tandir bread-baking workshop",
+      "description": ""
+    },
+    "costume": {
+      "name": "Traditional costume photo session",
+      "description": ""
+    }
+  },
+  "uz": {
+    "pottery": {
+      "name": "Kulolchilik master-klassi",
+      "description": ""
+    },
+    "archery": {
+      "name": "Kamondan o‘q otish",
+      "description": ""
+    },
+    "bread": {
+      "name": "Tandirda non yopish master-klassi",
+      "description": ""
+    },
+    "costume": {
+      "name": "Milliy liboslar bilan fotozona",
+      "description": ""
+    }
+  },
+  "ru": {
+    "pottery": {
+      "name": "Гончарный мастер-класс",
+      "description": ""
+    },
+    "archery": {
+      "name": "Стрельба из лука",
+      "description": ""
+    },
+    "bread": {
+      "name": "Мастер-класс по выпечке хлеба в тандыре",
+      "description": ""
+    },
+    "costume": {
+      "name": "Фотосессия в национальных костюмах",
+      "description": ""
+    }
+  },
+  "de": {
+    "pottery": {
+      "name": "Töpferworkshop",
+      "description": ""
+    },
+    "archery": {
+      "name": "Bogenschießen",
+      "description": ""
+    },
+    "bread": {
+      "name": "Tandir-Brotbackworkshop",
+      "description": ""
+    },
+    "costume": {
+      "name": "Fotos in traditionellen Trachten",
+      "description": ""
+    }
+  },
+  "fr": {
+    "pottery": {
+      "name": "Atelier de poterie",
+      "description": ""
+    },
+    "archery": {
+      "name": "Tir à l’arc",
+      "description": ""
+    },
+    "bread": {
+      "name": "Atelier de pain au tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Séance photo en costumes traditionnels",
+      "description": ""
+    }
+  },
+  "es": {
+    "pottery": {
+      "name": "Taller de alfarería",
+      "description": ""
+    },
+    "archery": {
+      "name": "Tiro con arco",
+      "description": ""
+    },
+    "bread": {
+      "name": "Taller de pan en tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Sesión de fotos con trajes tradicionales",
+      "description": ""
+    }
+  },
+  "tk": {
+    "pottery": {
+      "name": "Küýzegärçilik ussatlyk sapagy",
+      "description": ""
+    },
+    "archery": {
+      "name": "Ýaýdan ok atmak",
+      "description": ""
+    },
+    "bread": {
+      "name": "Tamdyrda çörek bişirmek sapagy",
+      "description": ""
+    },
+    "costume": {
+      "name": "Milli lybaslarda surata düşmek",
+      "description": ""
+    }
+  },
+  "tr": {
+    "pottery": {
+      "name": "Çömlekçilik atölyesi",
+      "description": ""
+    },
+    "archery": {
+      "name": "Okçuluk",
+      "description": ""
+    },
+    "bread": {
+      "name": "Tandırda ekmek yapımı atölyesi",
+      "description": ""
+    },
+    "costume": {
+      "name": "Geleneksel kıyafetlerle fotoğraf çekimi",
+      "description": ""
+    }
+  },
+  "ar": {
+    "pottery": {
+      "name": "ورشة صناعة الفخار",
+      "description": ""
+    },
+    "archery": {
+      "name": "الرماية بالقوس",
+      "description": ""
+    },
+    "bread": {
+      "name": "ورشة خبز التنور",
+      "description": ""
+    },
+    "costume": {
+      "name": "جلسة تصوير بالملابس التقليدية",
+      "description": ""
+    }
+  },
+  "zh": {
+    "pottery": {
+      "name": "陶艺体验课",
+      "description": ""
+    },
+    "archery": {
+      "name": "射箭",
+      "description": ""
+    },
+    "bread": {
+      "name": "馕坑烤饼体验课",
+      "description": ""
+    },
+    "costume": {
+      "name": "传统服饰摄影",
+      "description": ""
+    }
+  },
+  "ja": {
+    "pottery": {
+      "name": "陶芸体験",
+      "description": ""
+    },
+    "archery": {
+      "name": "弓射体験",
+      "description": ""
+    },
+    "bread": {
+      "name": "タンディールのパン作り体験",
+      "description": ""
+    },
+    "costume": {
+      "name": "民族衣装での写真撮影",
+      "description": ""
+    }
+  },
+  "ko": {
+    "pottery": {
+      "name": "도예 체험",
+      "description": ""
+    },
+    "archery": {
+      "name": "활쏘기",
+      "description": ""
+    },
+    "bread": {
+      "name": "탄디르 빵 만들기 체험",
+      "description": ""
+    },
+    "costume": {
+      "name": "전통 의상 사진 촬영",
+      "description": ""
+    }
+  },
+  "it": {
+    "pottery": {
+      "name": "Laboratorio di ceramica",
+      "description": ""
+    },
+    "archery": {
+      "name": "Tiro con l’arco",
+      "description": ""
+    },
+    "bread": {
+      "name": "Laboratorio di pane nel tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Foto in abiti tradizionali",
+      "description": ""
+    }
+  },
+  "kk": {
+    "pottery": {
+      "name": "Қыш құмыра жасау шеберлік сабағы",
+      "description": ""
+    },
+    "archery": {
+      "name": "Садақ ату",
+      "description": ""
+    },
+    "bread": {
+      "name": "Тандырда нан пісіру шеберлік сабағы",
+      "description": ""
+    },
+    "costume": {
+      "name": "Ұлттық киіммен фотосессия",
+      "description": ""
+    }
+  },
+  "hi": {
+    "pottery": {
+      "name": "मिट्टी के बर्तन बनाने की कार्यशाला",
+      "description": ""
+    },
+    "archery": {
+      "name": "तीरंदाज़ी",
+      "description": ""
+    },
+    "bread": {
+      "name": "तंदूर में रोटी बनाने की कार्यशाला",
+      "description": ""
+    },
+    "costume": {
+      "name": "पारंपरिक पोशाक में फोटो सत्र",
+      "description": ""
+    }
+  },
+  "fa": {
+    "pottery": {
+      "name": "کارگاه سفالگری",
+      "description": ""
+    },
+    "archery": {
+      "name": "تیراندازی با کمان",
+      "description": ""
+    },
+    "bread": {
+      "name": "کارگاه پخت نان در تنور",
+      "description": ""
+    },
+    "costume": {
+      "name": "عکاسی با لباس‌های سنتی",
+      "description": ""
+    }
+  },
+  "pl": {
+    "pottery": {
+      "name": "Warsztaty garncarskie",
+      "description": ""
+    },
+    "archery": {
+      "name": "Łucznictwo",
+      "description": ""
+    },
+    "bread": {
+      "name": "Warsztaty pieczenia chleba w tandyrze",
+      "description": ""
+    },
+    "costume": {
+      "name": "Sesja zdjęciowa w strojach tradycyjnych",
+      "description": ""
+    }
+  },
+  "nl": {
+    "pottery": {
+      "name": "Pottenbakworkshop",
+      "description": ""
+    },
+    "archery": {
+      "name": "Boogschieten",
+      "description": ""
+    },
+    "bread": {
+      "name": "Workshop brood bakken in de tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Fotosessie in traditionele kleding",
+      "description": ""
+    }
+  },
+  "pt": {
+    "pottery": {
+      "name": "Oficina de cerâmica",
+      "description": ""
+    },
+    "archery": {
+      "name": "Tiro com arco",
+      "description": ""
+    },
+    "bread": {
+      "name": "Oficina de pão no tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Sessão de fotos com trajes tradicionais",
+      "description": ""
+    }
+  },
+  "id": {
+    "pottery": {
+      "name": "Lokakarya membuat gerabah",
+      "description": ""
+    },
+    "archery": {
+      "name": "Panahan",
+      "description": ""
+    },
+    "bread": {
+      "name": "Lokakarya membuat roti tandir",
+      "description": ""
+    },
+    "costume": {
+      "name": "Sesi foto dengan pakaian tradisional",
+      "description": ""
+    }
+  }
+};

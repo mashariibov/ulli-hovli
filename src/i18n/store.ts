@@ -29,12 +29,12 @@ export function useSiteLang(): Lang {
 }
 
 import { DICTS } from "./index";
-import { PAGE_UI } from "./ui";
+import { PAGE_UI, BOOKING_SERVICE_NAMES } from "./ui";
 /** Dictionary for the chosen site language. */
 export function useSiteT() {
   const lang = useSiteLang();
   const currency = useCurrency();
-  return useMemo(() => formatContentPrices(localizeKnownCopy(DICTS[lang], PAGE_UI[lang], DICTS[lang].ui.person, DICTS[lang].ui.order), currency), [lang, currency]);
+  return useMemo(() => formatContentPrices(localizeKnownCopy({ ...DICTS[lang], services: { ...DICTS[lang].services, ...BOOKING_SERVICE_NAMES[lang] } }, PAGE_UI[lang], DICTS[lang].ui.person, DICTS[lang].ui.order), currency), [lang, currency]);
 }
 
 /** Translate editorial text not covered by the main page dictionaries. */

@@ -19,3 +19,5 @@
 - Static UI text added outside the main dictionaries lives in src/i18n/ui.ts for all 20 languages; never hardcode visitor-facing strings in one language.
 - Admin page text is written in any language and auto-translated on save (translatePage → page_content.translations); visitors see localizeRow output, falling back to the original text.
 - Format visitor prices through the shared currency helper, including dictionary prose and localized CMS text; never convert persisted booking amounts or media URLs.
+
+- Keep booking activity IDs/prices in the shared service catalogue, derive validation limits from its size, and merge localized activity names in useSiteT so selection and estimate labels stay consistent.

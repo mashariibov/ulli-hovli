@@ -17,6 +17,10 @@ export const SERVICES: Service[] = [
   { id: "camel", name: "Camel riding", price: 30_000, unit: "person", description: "A short ride on a Bactrian camel." },
   { id: "blacksmith", name: "Blacksmith master class", price: 300_000, unit: "order", description: "Per booking — one person or a group." },
   { id: "carpet", name: "Carpet weaving master class", price: 200_000, unit: "order", description: "Per booking — one person or a group." },
+  { id: "pottery", name: "Pottery workshop", price: 200_000, unit: "order", description: "" },
+  { id: "archery", name: "Archery", price: 30_000, unit: "person", description: "" },
+  { id: "bread", name: "Tandir bread-baking workshop", price: 150_000, unit: "order", description: "" },
+  { id: "costume", name: "Traditional costume photo session", price: 50_000, unit: "person", description: "" },
   { id: "fishing", name: "Fishing", price: 100_000, unit: "person", description: "Fishing at the fortress pond." },
 ];
 

@@ -10,6 +10,19 @@ describe("pricing", () => {
   it("blacksmith is per order, not per person", () => {
     expect(calculateQuote({ ...base, services: ["blacksmith"] }).total).toBe(300_000);
   });
+  it("pottery costs 200,000 UZS per order regardless of group size", () => {
+    expect(calculateQuote({ ...base, services: ["pottery"] }).total).toBe(200_000);
+    expect(calculateQuote({ ...base, people: 1, services: ["pottery"] }).total).toBe(200_000);
+  });
+  it("archery costs 30,000 UZS per person", () => {
+    expect(calculateQuote({ ...base, services: ["archery"] }).total).toBe(150_000);
+  });
+  it("tandir bread workshop costs 150,000 UZS per order", () => {
+    expect(calculateQuote({ ...base, services: ["bread"] }).total).toBe(150_000);
+  });
+  it("costume photos cost 50,000 UZS per person", () => {
+    expect(calculateQuote({ ...base, services: ["costume"] }).total).toBe(250_000);
+  });
   it("guesthouse and transport are excluded from total", () => {
     const q = calculateQuote({ ...base, rooms: [{ guests: 2 }], nights: 1, transport: "Custom route" });
     expect(q.total).toBe(0);

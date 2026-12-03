@@ -12,7 +12,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
 import { useAccount } from "@/hooks/use-account";
-import { UserRound, Menu, X, LogOut } from "lucide-react";
+import { CalendarDays, UserRound, Menu, X, LogOut } from "lucide-react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -25,24 +25,24 @@ export function Header() {
   async function signOut(){await queryClient.cancelQueries();queryClient.clear();await supabase.auth.signOut();navigate({to:"/auth",replace:true});}
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4">
         <Link to="/" className="font-display text-2xl font-semibold text-foreground">
           Ulli Hovli <span className="text-primary">·</span> <span className="text-sm font-sans uppercase tracking-[0.2em] text-muted-foreground">{text("Turkmen Fortress")}</span>
         </Link>
-        <nav className="hidden items-center gap-4 xl:flex">
+        <nav className="order-last hidden w-full flex-wrap items-center justify-center gap-4 xl:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="text-sm text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
               {t.nav[navKey(n.to)]}
             </Link>
           ))}
-          <Link to="/book" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-            {t.ui.book}
-          </Link>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+          <Button asChild className="order-last h-auto min-h-9 w-full whitespace-normal text-center sm:order-none sm:w-auto sm:max-w-56">
+            <Link to="/book" onClick={() => setOpen(false)}><CalendarDays/><span>{t.ui.book}</span></Link>
+          </Button>
           <LangSwitcher />
           <CurrencySwitcher />
-          {!account ? <Button asChild variant="outline"><Link to="/auth"><UserRound/><span>{UI[lang].nav.signIn}</span></Link></Button> : <><Button asChild variant="outline"><Link to={account.isAdmin?"/admin":"/account"}><UserRound/>{account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}</Link></Button><Button variant="ghost" size="icon" aria-label={UI[lang].nav.signOut} onClick={signOut}><LogOut/></Button></>}
+          {!account ? <Button asChild variant="outline" className="px-2 sm:px-4"><Link to="/auth" aria-label={UI[lang].nav.signIn} title={UI[lang].nav.signIn}><UserRound/><span className="hidden sm:inline">{UI[lang].nav.signIn}</span></Link></Button> : <><Button asChild variant="outline" className="px-2 sm:px-4"><Link to={account.isAdmin?"/admin":"/account"} aria-label={account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account} title={account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}><UserRound/><span className="hidden sm:inline">{account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}</span></Link></Button><Button variant="ghost" size="icon" aria-label={UI[lang].nav.signOut} onClick={signOut}><LogOut/></Button></>}
           <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label={open ? t.ui.close : t.ui.menu}>{open?<X/>:<Menu/>}</Button>
         </div>
       </div>

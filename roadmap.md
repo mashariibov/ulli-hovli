@@ -16,3 +16,5 @@
 - [x] All 20 languages: header sign-in, login/register, password reset, account page and home history section
 - [x] Admin page text auto-translated into 20 languages on save
 - [ ] Verify admin save → translation in the live admin panel (needs owner sign-in)
+
+- [x] Add pottery, archery, tandir bread workshop and traditional costume photos to booking, with 20-language labels and eight-currency estimates; selection, submission and saved estimate verified.

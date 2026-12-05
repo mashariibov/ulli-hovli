@@ -30,8 +30,8 @@ export function Header() {
           Ulli Hovli <span className="text-primary">·</span> <span className="text-sm font-sans uppercase tracking-[0.2em] text-muted-foreground">{text("Turkmen Fortress")}</span>
         </Link>
         <nav className="order-last hidden w-full flex-wrap items-center justify-center gap-4 xl:flex">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="text-sm text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
+          {[...NAV, ...FOOTER_NAV].map((n) => (
+            <Link key={n.to} to={n.to} className="max-w-full break-words text-center text-sm text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
               {t.nav[navKey(n.to)]}
             </Link>
           ))}
@@ -43,11 +43,11 @@ export function Header() {
           <LangSwitcher />
           <CurrencySwitcher />
           {!account ? <Button asChild variant="outline" className="px-2 sm:px-4"><Link to="/auth" aria-label={UI[lang].nav.signIn} title={UI[lang].nav.signIn}><UserRound/><span className="hidden sm:inline">{UI[lang].nav.signIn}</span></Link></Button> : <><Button asChild variant="outline" className="px-2 sm:px-4"><Link to={account.isAdmin?"/admin":"/account"} aria-label={account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account} title={account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}><UserRound/><span className="hidden sm:inline">{account.isAdmin?UI[lang].nav.admin:UI[lang].nav.account}</span></Link></Button><Button variant="ghost" size="icon" aria-label={UI[lang].nav.signOut} onClick={signOut}><LogOut/></Button></>}
-          <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label={open ? t.ui.close : t.ui.menu}>{open?<X/>:<Menu/>}</Button>
+          <Button variant="ghost" size="icon" className="xl:hidden" onClick={()=>setOpen(!open)} aria-label={open ? t.ui.close : t.ui.menu} aria-expanded={open} aria-controls="header-mobile-navigation">{open?<X/>:<Menu/>}</Button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-3 border-t px-5 py-4 xl:hidden">
+        <nav id="header-mobile-navigation" className="flex max-h-[55dvh] flex-col gap-3 overflow-y-auto border-t px-5 py-4 xl:hidden">
           {[...NAV, ...FOOTER_NAV].map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{t.nav[navKey(n.to)]}</Link>
           ))}

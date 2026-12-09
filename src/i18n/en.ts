@@ -198,7 +198,7 @@ export const en: Dict = {
     privacy: {
       seoTitle: "Privacy Policy",
       seoDesc: "How Ulli Hovli handles personal data submitted in booking requests.",
-      eyebrow: "Legal", title: "Privacy Policy",
+      eyebrow: "\n", title: "Privacy Policy",
       body: [
         "We collect only the details you send in a booking request (name, email, phone, visit details) and use them solely to arrange your visit.",
         "We do not sell or share your data with third parties, except transport partners when you request a transfer.",

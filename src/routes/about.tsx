@@ -1,4 +1,5 @@
-import { useSiteText, useSiteT } from "@/i18n/store";
+import { useSiteLang, useSiteText, useSiteT } from "@/i18n/store";
+import { UI, PRESIDENTIAL_FRIENDSHIP } from "@/i18n/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoPage } from "@/components/InfoPage";
 import { pageHead } from "@/lib/site";
@@ -7,6 +8,8 @@ import p2 from "@/assets/about-image-2-png.webp.asset.json";
 import p3 from "@/assets/about-image-webp.webp.asset.json";
 import p4 from "@/assets/about-image-2-webp.webp.asset.json";
 import p5 from "@/assets/about-image-3-webp.webp.asset.json";
+import presidents from "@/assets/presidential-visit-2018.jpg.asset.json";
+import historicWalk from "@/assets/presidential-walk-2018.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => pageHead("About Ulli Hovli", "Ulli Hovli is a historic Turkmen fortress, museum and living cultural complex in Urgench District, Khorezm, near Khiva.", p1.url),
@@ -21,10 +24,33 @@ const facts = [
 ];
 
 function Page() {
+  const lang = useSiteLang();
+  const history = UI[lang].history;
+  const visitTitle = history.dates[3];
+  const visitText = history.blocks[1]?.body[1];
   const text = useSiteText();
   const a = useSiteT().pages.about;
   return (
     <InfoPage eyebrow={a.eyebrow} title={a.title} image={p1.url} intro={a.intro}>
+      <section aria-labelledby="presidential-visit" className="border-b border-border pb-10">
+        <div className="mb-7 border-s-4 border-primary ps-5">
+          <time dateTime="2018-04-24" className="text-sm font-semibold tracking-widest text-primary">24.04.2018</time>
+          <h2 id="presidential-visit" className="!mt-3">{visitTitle}</h2>
+        </div>
+        <div className="grid items-start gap-6 md:grid-cols-2">
+          {[presidents, historicWalk].map((photo) => (
+            <figure key={photo.asset_id} className="min-w-0">
+              <img src={photo.url} alt={`${visitTitle} — Ulli Hovli, 24.04.2018`} className="h-auto w-full rounded-lg border border-border" />
+              <figcaption className="mt-3 text-sm text-muted-foreground">{visitTitle} · 24.04.2018</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-7 space-y-4">
+          <p>{visitText}</p>
+          <p>{PRESIDENTIAL_FRIENDSHIP[lang]}</p>
+        </div>
+      </section>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((f) => (
           <div key={text(f.k)} className="rounded-lg border bg-card p-5 text-center">

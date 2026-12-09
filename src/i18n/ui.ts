@@ -2033,3 +2033,27 @@ export const BOOKING_SERVICE_NAMES: Record<Lang, Record<string, { name: string; 
     }
   }
 };
+
+/** Friendship centre established following the presidential visit, supplied by the site owner. */
+export const PRESIDENTIAL_FRIENDSHIP: Record<Lang, string> = {
+  uz: "Ushbu tarixiy tashrifdan so‘ng majmua negizida «O‘zbek-turkman do‘stligi» madaniy markazi tashkil etildi. Bugungi kunda Ulli Hovli ikki qardosh xalqning do‘stligi, mushtarak madaniyati va mustahkam birodarligining timsolidir.",
+  en: "Following this historic visit, the Uzbek–Turkmen Friendship cultural centre was established at the complex. Today Ulli Hovli is a symbol of the friendship, shared culture and lasting bonds between the two kindred peoples.",
+  ru: "После этого исторического визита на базе комплекса был создан культурный центр узбекско-туркменской дружбы. Сегодня Улли Ховли — символ дружбы, общей культуры и крепкого братства двух родственных народов.",
+  de: "Nach diesem historischen Besuch wurde im Komplex das Kulturzentrum der usbekisch-turkmenischen Freundschaft gegründet. Heute ist Ulli Hovli ein Symbol für die Freundschaft, gemeinsame Kultur und beständige Verbundenheit der beiden verwandten Völker.",
+  fr: "À la suite de cette visite historique, le centre culturel de l’amitié ouzbéko-turkmène a été créé au sein du complexe. Aujourd’hui, Ulli Hovli symbolise l’amitié, la culture commune et les liens fraternels durables entre les deux peuples.",
+  es: "Tras esta visita histórica, se creó en el complejo el centro cultural de la amistad uzbeko-turcomana. Hoy Ulli Hovli simboliza la amistad, la cultura compartida y los lazos fraternales duraderos entre ambos pueblos.",
+  tk: "Bu taryhy sapardan soň toplumyň binýadynda Özbek–Türkmen dostlugy medeni merkezi döredildi. Häzirki wagtda Ulli Hovli iki doganlyk halkyň dostlugynyň, umumy medeniýetiniň we berk doganlyk gatnaşyklarynyň nyşanydyr.",
+  tr: "Bu tarihî ziyaretin ardından komplekste Özbek–Türkmen Dostluğu kültür merkezi kuruldu. Bugün Ulli Hovli, iki kardeş halkın dostluğunun, ortak kültürünün ve güçlü kardeşlik bağlarının simgesidir.",
+  ar: "عقب هذه الزيارة التاريخية، أُنشئ في المجمّع المركز الثقافي للصداقة الأوزبكية التركمانية. واليوم تُعد أولي هوفلي رمزًا للصداقة والثقافة المشتركة وروابط الأخوّة الراسخة بين الشعبين الشقيقين.",
+  zh: "此次历史性访问之后，景区内成立了乌兹别克斯坦与土库曼斯坦友谊文化中心。如今，乌利霍夫利是两国人民友谊、共同文化和深厚兄弟情谊的象征。",
+  ja: "この歴史的な訪問の後、施設内にウズベク・トルクメン友好文化センターが設立されました。今日、ウリ・ホヴリは両民族の友情、共通の文化、そして強い兄弟の絆を象徴しています。",
+  ko: "이 역사적인 방문 이후 단지에 우즈베크·투르크멘 우호 문화센터가 설립되었습니다. 오늘날 울리 호블리는 두 민족의 우정과 공유된 문화, 굳건한 형제애를 상징합니다.",
+  it: "In seguito a questa visita storica, nel complesso è stato istituito il centro culturale dell’amicizia uzbeko-turkmena. Oggi Ulli Hovli è simbolo dell’amicizia, della cultura condivisa e dei solidi legami fraterni tra i due popoli.",
+  kk: "Осы тарихи сапардан кейін кешен негізінде Өзбек–түрікмен достығы мәдени орталығы құрылды. Бүгінде Улли Ховли екі бауырлас халықтың достығының, ортақ мәдениетінің және берік бауырластығының символы болып табылады.",
+  pt: "Após esta visita histórica, foi criado no complexo o centro cultural da amizade uzbeque-turcomena. Hoje, Ulli Hovli simboliza a amizade, a cultura partilhada e os fortes laços fraternos entre os dois povos.",
+  fa: "پس از این بازدید تاریخی، مرکز فرهنگی دوستی ازبک و ترکمن در این مجموعه تأسیس شد. امروز اولی حوولی نماد دوستی، فرهنگ مشترک و پیوندهای برادرانه پایدار میان دو ملت است.",
+  id: "Setelah kunjungan bersejarah ini, pusat kebudayaan Persahabatan Uzbek–Turkmen didirikan di kompleks tersebut. Kini Ulli Hovli menjadi simbol persahabatan, budaya bersama, dan ikatan persaudaraan yang erat antara kedua bangsa.",
+  pl: "Po tej historycznej wizycie w kompleksie powstało centrum kultury przyjaźni uzbecko-turkmeńskiej. Dziś Ulli Hovli symbolizuje przyjaźń, wspólną kulturę i trwałe braterskie więzi między dwoma narodami.",
+  hi: "इस ऐतिहासिक यात्रा के बाद परिसर में उज़्बेक–तुर्कमेन मैत्री सांस्कृतिक केंद्र स्थापित किया गया। आज उल्ली होवली दोनों भाईचारे वाले लोगों की मित्रता, साझा संस्कृति और अटूट बंधनों का प्रतीक है।",
+  nl: "Na dit historische bezoek werd in het complex het cultureel centrum voor Oezbeeks–Turkmeense vriendschap opgericht. Vandaag staat Ulli Hovli symbool voor de vriendschap, gedeelde cultuur en hechte broederlijke banden tussen beide volkeren.",
+};

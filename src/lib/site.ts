@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "Not just a museum. Experience Turkmen heritage.",
   address: "Urgench District, Khorezm Region, Uzbekistan",
   phone: "+998 94 235 42 60",
-  email: "info@ullihovli.uz",
+  email: "info@travelkhorezmkhivasarvar@gmail.com",
 };
 
 export const NAV = [

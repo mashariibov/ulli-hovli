@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           id: string
           sender: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           booking_id: string
@@ -50,7 +51,7 @@ export type Database = {
         Row: {
           access_token: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           email: string
           estimated_total: number
           final_price: number | null
@@ -62,10 +63,11 @@ export type Database = {
           status: string
           visit_date: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           created_at?: string
-          details: Json
+          details: NonNullable<Json>
           email: string
           estimated_total?: number
           final_price?: number | null
@@ -80,7 +82,7 @@ export type Database = {
         Update: {
           access_token?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string
           estimated_total?: number
           final_price?: number | null
@@ -97,32 +99,33 @@ export type Database = {
       page_content: {
         Row: {
           body: string
-          images: Json
+          images: NonNullable<Json>
           intro: string
           published: boolean
           slug: string
           title: string
-          translations: Json
+          translations: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
-          images?: Json
+          images?: NonNullable<Json>
           intro?: string
           published?: boolean
           slug: string
           title?: string
-          translations?: Json
+          translations?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           body?: string
-          images?: Json
+          images?: NonNullable<Json>
           intro?: string
           published?: boolean
           slug?: string
           title?: string
-          translations?: Json
+          translations?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -137,6 +140,7 @@ export type Database = {
           telegram_username: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           birth_date?: string | null
@@ -163,6 +167,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           key: string
@@ -181,16 +186,17 @@ export type Database = {
           body: string
           created_at: string
           id: string
-          images: Json
+          images: NonNullable<Json>
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           rating: number
           user_id?: string
         }
@@ -199,7 +205,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           rating?: number
           user_id?: string
         }
@@ -209,6 +215,7 @@ export type Database = {
         Row: {
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           user_id: string
         }
@@ -231,6 +238,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -256,9 +264,9 @@ export type Database = {
         Returns: undefined
       }
       has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
-      is_site_owner: { Args: never; Returns: boolean }
+      is_site_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           email: string
@@ -270,7 +278,7 @@ export type Database = {
         Args: { _email: string; _grant: boolean }
         Returns: undefined
       }
-      my_bookings: { Args: never; Returns: Json }
+      my_bookings: { Args: Record<PropertyKey, never>; Returns: Json }
       update_my_booking: {
         Args: {
           _cancel?: boolean

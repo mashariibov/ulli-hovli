@@ -91,7 +91,7 @@ export const en: Dict = {
     about: {
       seoTitle: "About Ulli Hovli",
       seoDesc: "Ulli Hovli is a historic Turkmen fortress and cultural complex in Urgench District, Khorezm, near Khiva.",
-      eyebrow: "About", title: "About Ulli Hovli",
+      eyebrow: "\n", title: "About Ulli Hovli",
       intro: "A historic Turkmen fortress near Khiva — and a place where heritage is lived, not only displayed.",
       body: [
         "Ulli Hovli stands in Urgench District of the Khorezm Region, a short drive from Khiva. Its clay walls once sheltered Turkmen families and warriors; today they host a museum and a living cultural complex.",

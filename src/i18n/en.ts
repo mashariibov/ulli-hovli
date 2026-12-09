@@ -115,7 +115,7 @@ export const en: Dict = {
     experiences: {
       seoTitle: "Experiences & Activities",
       seoDesc: "Cultural experiences near Khiva: archery, horse and camel riding, blacksmith and carpet-weaving master classes, fishing.",
-      eyebrow: "Experiences", title: "Experiences & activities", intro: "Choose any combination when you book.",
+      eyebrow: "\n", title: "Experiences & activities", intro: "Choose any combination when you book.",
       cards: [
         { title: "Horse riding", meta: "30 000 UZS / person", text: "Ride across the fortress grounds." },
         { title: "Camel riding", meta: "30 000 UZS / person", text: "Meet our camels and take a short ride." },

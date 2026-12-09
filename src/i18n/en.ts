@@ -149,7 +149,7 @@ export const en: Dict = {
     transport: {
       seoTitle: "Transport & Transfers",
       seoDesc: "Transfers to Ulli Hovli from Khiva, Urgench Airport and Urgench Railway Station. Prices confirmed on request.",
-      eyebrow: "Transport", title: "Getting here with us",
+      eyebrow: "\n", title: "Getting here with us",
       cards: [
         { title: "Khiva / Ichan Qala", text: "Round trip: Khiva — Ulli Hovli — Khiva." },
         { title: "Urgench Airport", text: "Airport — Ulli Hovli — Airport." },

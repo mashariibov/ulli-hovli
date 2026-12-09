@@ -18,6 +18,14 @@ import e from "@/assets/g-image-6-webp.asset.json";
 import f from "@/assets/g-image-7-webp.asset.json";
 import g from "@/assets/g-image-8-webp.asset.json";
 import h from "@/assets/g-image-9-webp.asset.json";
+import i from "@/assets/g-courtyard-terrace.jpg.asset.json";
+import j from "@/assets/g-courtyard-table.jpg.asset.json";
+import k from "@/assets/g-courtyard-tapchan.jpg.asset.json";
+import l from "@/assets/g-museum-costumes.jpg.asset.json";
+import m from "@/assets/g-courtyard-swing.jpg.asset.json";
+import n from "@/assets/g-yurt-crown.webp.asset.json";
+import o from "@/assets/g-archery-guests.webp.asset.json";
+import q from "@/assets/g-archery-aim.webp.asset.json";
 
 
 const PhotoHall = lazy(() => import("@/components/PhotoHall"));
@@ -25,7 +33,7 @@ export const Route = createFileRoute("/gallery")({
   head: () => pageHead("Photo Gallery", "Explore Ulli Hovli's fortress, crafts and hospitality in an interactive photo hall."),
   component: Page,
 });
-const originals = [a, b, c, d, e, f, g, h].map(p => p.url);
+const originals = [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, q].map(p => p.url);
 function Page() {
   const text = useSiteText(); const lang = useSiteLang(); const t = DICTS[lang]; const labels = GALLERY_UI[lang];
   const content = usePageContent(); const controls = useRef<HallControls | null>(null);

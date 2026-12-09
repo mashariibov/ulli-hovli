@@ -78,10 +78,13 @@ export function Footer() {
           <p>{SITE.phone}</p>
           <p>{SITE.email}</p>
           <div className="mt-3 flex items-center gap-2">
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovli" title="@ullihovli" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
             </a>
-            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
+            <a href={SITE.instagramOfficial} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovliofficial" title="@ullihovliofficial" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            </a>
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram — @ullihovli" title="@ullihovli" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
               <Send className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

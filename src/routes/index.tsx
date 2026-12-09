@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import heroImg from "@/assets/ulli-hovli-gate.webp.asset.json";
+import heroImg from "@/assets/ulli-hovli-entrance.jpg.asset.json";
 import pillA from "@/assets/about-image-png.webp.asset.json";
 import pillB from "@/assets/food-real.png.asset.json";
 import portrait from "@/assets/about-image-2-webp.webp.asset.json";
@@ -90,7 +90,7 @@ function Index() {
       <section ref={heroRef} className="relative h-[calc(100svh-73px)] min-h-[520px] overflow-hidden">
         <div className="absolute inset-0" style={{ transform: `translateY(${p * 0.32 * 300}px)` }}>
           <img src={heroImg.url} alt={text("Clay walls and gate of the Ulli Hovli fortress")}
-            className={`h-full w-full object-cover object-[50%_28%] transition-transform duration-[2200ms] ease-out ${loaded ? "scale-100" : "scale-[1.06]"}`}
+            className={`h-full w-full object-cover object-[43%_30%] transition-transform duration-[2200ms] ease-out ${loaded ? "scale-100" : "scale-[1.06]"}`}
             style={{ filter: `blur(${p * 6}px)` }} />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 via-foreground/10 to-transparent" />

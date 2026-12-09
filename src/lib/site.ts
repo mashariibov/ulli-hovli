@@ -6,7 +6,6 @@ export const SITE = {
   phone: "+998 94 235 42 60",
   email: "info@travelkhorezmkhivasarvar@gmail.com",
   instagram: "https://www.instagram.com/ullihovli/",
-  instagramOfficial: "https://www.instagram.com/ullihovliofficial/",
   telegram: "https://t.me/ullihovli",
 };
 

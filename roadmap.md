@@ -4,3 +4,8 @@
 - [x] Add translated controls, mobile layout, and reduced-motion support.
 - [x] Verify photos, navigation, fallback list, and tests.
 - [x] Clay palette, neutral floor, no title overlay, photos fill their frames.
+
+# Administrator access repair
+- [x] Restore the verified main owner profile and both access roles.
+- [x] Restore signup/confirmation lifecycle triggers with database regression checks.
+- [x] Verify the main owner can open the admin panel and gallery editor.

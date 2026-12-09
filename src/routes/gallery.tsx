@@ -1,10 +1,15 @@
 import { useSiteLang, useSiteText } from "@/i18n/store";
 import { DICTS } from "@/i18n";
-import { createFileRoute } from "@tanstack/react-router";
+import { GALLERY_UI, UI } from "@/i18n/ui";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Grid2X2, Cuboid, Expand, Loader2 } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { pageHead } from "@/lib/site";
 import { usePageContent } from "@/components/Content";
+import { mergeGalleryPhotos } from "@/lib/gallery";
+import type { HallControls } from "@/components/PhotoHall";
 import a from "@/assets/g-image-3-png.asset.json";
 import b from "@/assets/g-image-4-png.asset.json";
 import c from "@/assets/g-image-4-webp.asset.json";
@@ -14,47 +19,53 @@ import f from "@/assets/g-image-7-webp.asset.json";
 import g from "@/assets/g-image-8-webp.asset.json";
 import h from "@/assets/g-image-9-webp.asset.json";
 
+
+const PhotoHall = lazy(() => import("@/components/PhotoHall"));
 export const Route = createFileRoute("/gallery")({
-  head: () => pageHead("Gallery", "Real photos of Ulli Hovli Turkmen fortress near Khiva: walls, crafts, animals and hospitality."),
+  head: () => pageHead("Photo Gallery", "Explore Ulli Hovli's fortress, crafts and hospitality in an interactive photo hall."),
   component: Page,
 });
-
-const photos = [a, b, c, d, e, f, g, h].map((p) => p.url);
-
+const originals = [a, b, c, d, e, f, g, h].map(p => p.url);
 function Page() {
-  const text = useSiteText();
-  const content = usePageContent();
-  const [open, setOpen] = useState<string | null>(null);
-  const lang = useSiteLang(); const t = DICTS[lang];
-  return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <img src={photos[0]} alt="" className="h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
-        <div className="absolute inset-0 bg-background/60" />
+  const text = useSiteText(); const lang = useSiteLang(); const t = DICTS[lang]; const labels = GALLERY_UI[lang];
+  const content = usePageContent(); const controls = useRef<HallControls | null>(null);
+  const [mode, setMode] = useState<'hall' | 'grid'>('hall'); const [failed, setFailed] = useState(false);
+  const [selected, setSelected] = useState(0); const [open, setOpen] = useState<number | null>(null);
+  const photos = useMemo(() => mergeGalleryPhotos(originals.map((url, i) => ({url, alt: `${t.pages.gallery.title} · ${i + 1}`})), content?.images ?? []), [content?.images, t.pages.gallery.title]);
+  const onFailure = useCallback(() => { setFailed(true); setMode('grid'); }, []);
+  const chosen = photos[selected] ?? photos[0]; const viewing = open === null ? undefined : photos[open];
+  const moveViewer = (direction: number) => setOpen(index => index === null ? null : (index + direction + photos.length) % photos.length);
+  return <section className="photo-hall" aria-label={t.pages.gallery.title}>
+    <div className="hall-toolbar">
+      <span className="hall-wordmark">Ulli Hovli <span>/ {content?.title || t.pages.gallery.title}</span></span>
+      <div className="hall-toggle">
+        <Button variant="ghost" title={labels[0]} aria-label={labels[0]} aria-pressed={mode === 'hall'} disabled={failed} onClick={() => setMode('hall')}><Cuboid size={17}/><span>{labels[0]}</span></Button>
+        <Button variant="ghost" title={labels[1]} aria-label={labels[1]} aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}><Grid2X2 size={17}/><span>{labels[1]}</span></Button>
       </div>
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="mx-auto mb-10 max-w-2xl rounded-3xl border border-border/40 bg-background/30 p-8 text-center shadow-xl backdrop-blur-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{t.pages.gallery.eyebrow}</p>
-          <h1 className="mt-2 font-serif text-4xl md:text-5xl">{content?.title || t.pages.gallery.title}</h1>
-          <p className="mt-3 text-muted-foreground">{content?.intro || t.pages.gallery.intro || text("Real photos from the fortress — its clay walls, crafts, animals and guests.")}</p>
-        </div>
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {photos.map((src, i) => (
-            <Button variant="ghost"
-              key={src}
-              onClick={() => setOpen(src)}
-              className="h-auto p-0 group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-border/40 bg-background/20 p-1.5 shadow-lg backdrop-blur-md transition hover:-translate-y-1"
-            >
-              <img src={src} alt={`${text("Ulli Hovli photo")} ${i + 1}`} loading="lazy" className="h-auto w-full rounded-xl" />
-            </Button>
-          ))}
-        </div>
+    </div>
+    {mode === 'hall' ? <div className="hall-stage">
+      <ClientOnly fallback={<div className="hall-loading"><Loader2 className="animate-spin" aria-label={UI[lang].account.loading}/></div>}>
+        <Suspense fallback={<div className="hall-loading"><Loader2 className="animate-spin" aria-label={UI[lang].account.loading}/></div>}>
+          <PhotoHall photos={photos} controls={controls} onSelect={setSelected} onOpen={setOpen} onFailure={onFailure}/>
+        </Suspense>
+      </ClientOnly>
+      <div className="hall-caption"><p>{t.pages.gallery.title} / {String(selected + 1).padStart(2, '0')} — {String(photos.length).padStart(2, '0')}</p><h1>Ulli Hovli</h1><p className="hall-photo-name">{chosen?.alt}</p></div>
+      <div className="hall-navigation">
+        <Button variant="ghost" size="icon" title={labels[2]} aria-label={labels[2]} onClick={() => controls.current?.step(-1)}><ArrowLeft/></Button>
+        <Button variant="ghost" size="icon" title={labels[3]} aria-label={labels[3]} onClick={() => controls.current?.step(1)}><ArrowRight/></Button>
+        <Button variant="ghost" className="hall-view" onClick={() => setOpen(selected)}><Expand size={17}/>{labels[4]}</Button>
       </div>
-      {open && (
-        <div onClick={() => setOpen(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-xl">
-          <img src={open} alt="Ulli Hovli" className="max-h-[90vh] max-w-full rounded-2xl border border-border/40 shadow-2xl" />
-        </div>
-      )}
-    </section>
-  );
+    </div> : <div className="hall-grid-wrap"><h1>{content?.title || t.pages.gallery.title}</h1><div className="hall-grid">{photos.map((photo, i) => <figure key={photo.url}>
+      <Button variant="ghost" className="hall-grid-photo" aria-label={`${labels[4]}: ${photo.alt}`} onClick={() => {setSelected(i); setOpen(i);}}><img src={photo.url} alt={photo.alt} loading="lazy"/></Button>
+      <figcaption><span>{String(i + 1).padStart(2, '0')}</span>{photo.alt}</figcaption>
+    </figure>)}</div></div>}
+    <Dialog open={open !== null} onOpenChange={value => {if (!value) setOpen(null);}}>
+      <DialogContent className="hall-dialog max-w-5xl" onKeyDown={e => {if (e.key === 'ArrowRight') moveViewer(1); if (e.key === 'ArrowLeft') moveViewer(-1);}}>
+        <DialogTitle>{viewing?.alt || t.pages.gallery.title}</DialogTitle>
+        <DialogDescription className="sr-only">{content?.intro || t.pages.gallery.intro}</DialogDescription>
+        {viewing && <img src={viewing.url} alt={viewing.alt} className="hall-full-photo"/>}
+        <div className="flex items-center justify-between gap-4"><Button variant="ghost" size="icon" aria-label={labels[2]} onClick={() => moveViewer(-1)}><ArrowLeft/></Button><span>{(open ?? 0) + 1} / {photos.length}</span><Button variant="ghost" size="icon" aria-label={labels[3]} onClick={() => moveViewer(1)}><ArrowRight/></Button></div>
+      </DialogContent>
+    </Dialog>
+  </section>;
 }

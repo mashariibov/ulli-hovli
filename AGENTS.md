@@ -21,3 +21,5 @@
 - Format visitor prices through the shared currency helper, including dictionary prose and localized CMS text; never convert persisted booking amounts or media URLs.
 
 - Keep booking activity IDs/prices in the shared service catalogue, derive validation limits from its size, and merge localized activity names in useSiteT so selection and estimate labels stay consistent.
+- The gallery merges bundled photos with published gallery CMS images through ContentProvider; it suppresses the shared duplicate image grid while preserving CMS body text.
+- Load the Three.js photo hall lazily behind ClientOnly, keeping WebGL allocation in effects; use scoped CSS hall tokens for its materials and dispose resources on unmount to preserve SSR and memory safety.

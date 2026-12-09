@@ -2057,3 +2057,27 @@ export const PRESIDENTIAL_FRIENDSHIP: Record<Lang, string> = {
   hi: "इस ऐतिहासिक यात्रा के बाद परिसर में उज़्बेक–तुर्कमेन मैत्री सांस्कृतिक केंद्र स्थापित किया गया। आज उल्ली होवली दोनों भाईचारे वाले लोगों की मित्रता, साझा संस्कृति और अटूट बंधनों का प्रतीक है।",
   nl: "Na dit historische bezoek werd in het complex het cultureel centrum voor Oezbeeks–Turkmeense vriendschap opgericht. Vandaag staat Ulli Hovli symbool voor de vriendschap, gedeelde cultuur en hechte broederlijke banden tussen beide volkeren.",
 };
+
+/** Photo hall controls: [hall, grid, previous, next, view photo]. */
+export const GALLERY_UI: Record<Lang, readonly [string, string, string, string, string]> = {
+ en: ['3D hall', 'Grid', 'Previous photo', 'Next photo', 'View photo'],
+ uz: ['3D zal', 'Rasmlar', 'Oldingi rasm', 'Keyingi rasm', 'Rasmni ko‘rish'],
+ ru: ['3D зал', 'Сетка', 'Предыдущее фото', 'Следующее фото', 'Открыть фото'],
+ tk: ['3D zal', 'Suratlar', 'Öňki surat', 'Indiki surat', 'Suraty görmek'],
+ tr: ['3D salon', 'Izgara', 'Önceki fotoğraf', 'Sonraki fotoğraf', 'Fotoğrafı aç'],
+ kk: ['3D зал', 'Тор', 'Алдыңғы сурет', 'Келесі сурет', 'Суретті ашу'],
+ ar: ['قاعة ثلاثية الأبعاد', 'شبكة', 'الصورة السابقة', 'الصورة التالية', 'عرض الصورة'],
+ fa: ['تالار سه‌بعدی', 'شبکه', 'عکس قبلی', 'عکس بعدی', 'نمایش عکس'],
+ de: ['3D-Saal', 'Raster', 'Vorheriges Foto', 'Nächstes Foto', 'Foto ansehen'],
+ fr: ['Salle 3D', 'Grille', 'Photo précédente', 'Photo suivante', 'Voir la photo'],
+ es: ['Sala 3D', 'Cuadrícula', 'Foto anterior', 'Foto siguiente', 'Ver foto'],
+ it: ['Sala 3D', 'Griglia', 'Foto precedente', 'Foto successiva', 'Apri foto'],
+ pt: ['Sala 3D', 'Grade', 'Foto anterior', 'Próxima foto', 'Ver foto'],
+ nl: ['3D-zaal', 'Raster', 'Vorige foto', 'Volgende foto', 'Foto bekijken'],
+ pl: ['Sala 3D', 'Siatka', 'Poprzednie zdjęcie', 'Następne zdjęcie', 'Zobacz zdjęcie'],
+ ja: ['3Dギャラリー', '一覧', '前の写真', '次の写真', '写真を見る'],
+ ko: ['3D 전시실', '목록', '이전 사진', '다음 사진', '사진 보기'],
+ zh: ['3D展厅', '网格', '上一张照片', '下一张照片', '查看照片'],
+ hi: ['3D कक्ष', 'ग्रिड', 'पिछली तस्वीर', 'अगली तस्वीर', 'तस्वीर देखें'],
+ id: ['Ruang 3D', 'Kisi', 'Foto sebelumnya', 'Foto berikutnya', 'Lihat foto'],
+};

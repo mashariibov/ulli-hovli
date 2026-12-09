@@ -9,3 +9,5 @@
 - [x] Restore the verified main owner profile and both access roles.
 - [x] Restore signup/confirmation lifecycle triggers with database regression checks.
 - [x] Verify the main owner can open the admin panel and gallery editor.
+
+- [ ] Footer: Instagram va Telegram belgilariga alohida havolalarni ulash (foydalanuvchi havolalarni yuborishini kutmoqda; hozircha ikkalasi taplink)

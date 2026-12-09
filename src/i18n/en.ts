@@ -138,7 +138,7 @@ export const en: Dict = {
     accommodation: {
       seoTitle: "Accommodation — Guesthouse",
       seoDesc: "Stay overnight at the Ulli Hovli guesthouse near Khiva. From 300 000 UZS per room per night.",
-      eyebrow: "Stay", title: "Guesthouse", intro: "Spend a night inside the fortress.",
+      eyebrow: "\n", title: "Guesthouse", intro: "Spend a night inside the fortress.",
       cards: [
         { title: "1 guest", meta: "300 000 UZS", text: "Per room, per night." },
         { title: "2 guests", meta: "500 000 UZS", text: "Per room, per night." },

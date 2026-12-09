@@ -37,7 +37,7 @@ function Page() {
   const moveViewer = (direction: number) => setOpen(index => index === null ? null : (index + direction + photos.length) % photos.length);
   return <section className="photo-hall" aria-label={t.pages.gallery.title}>
     <div className="hall-toolbar">
-      <span className="hall-wordmark">Ulli Hovli <span>/ {content?.title || t.pages.gallery.title}</span></span>
+      <h1 className="hall-wordmark">{content?.title || t.pages.gallery.title}</h1>
       <div className="hall-toggle">
         <Button variant="ghost" title={labels[0]} aria-label={labels[0]} aria-pressed={mode === 'hall'} disabled={failed} onClick={() => setMode('hall')}><Cuboid size={17}/><span>{labels[0]}</span></Button>
         <Button variant="ghost" title={labels[1]} aria-label={labels[1]} aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}><Grid2X2 size={17}/><span>{labels[1]}</span></Button>
@@ -49,13 +49,13 @@ function Page() {
           <PhotoHall photos={photos} controls={controls} onSelect={setSelected} onOpen={setOpen} onFailure={onFailure}/>
         </Suspense>
       </ClientOnly>
-      <div className="hall-caption"><p>{t.pages.gallery.title} / {String(selected + 1).padStart(2, '0')} — {String(photos.length).padStart(2, '0')}</p><h1>Ulli Hovli</h1><p className="hall-photo-name">{chosen?.alt}</p></div>
+      <div className="hall-caption"><p>{t.pages.gallery.title} / {String(selected + 1).padStart(2, '0')} — {String(photos.length).padStart(2, '0')}</p><p className="hall-photo-name">{chosen?.alt}</p></div>
       <div className="hall-navigation">
         <Button variant="ghost" size="icon" title={labels[2]} aria-label={labels[2]} onClick={() => controls.current?.step(-1)}><ArrowLeft/></Button>
         <Button variant="ghost" size="icon" title={labels[3]} aria-label={labels[3]} onClick={() => controls.current?.step(1)}><ArrowRight/></Button>
         <Button variant="ghost" className="hall-view" onClick={() => setOpen(selected)}><Expand size={17}/>{labels[4]}</Button>
       </div>
-    </div> : <div className="hall-grid-wrap"><h1>{content?.title || t.pages.gallery.title}</h1><div className="hall-grid">{photos.map((photo, i) => <figure key={photo.url}>
+    </div> : <div className="hall-grid-wrap"><div className="hall-grid">{photos.map((photo, i) => <figure key={photo.url}>
       <Button variant="ghost" className="hall-grid-photo" aria-label={`${labels[4]}: ${photo.alt}`} onClick={() => {setSelected(i); setOpen(i);}}><img src={photo.url} alt={photo.alt} loading="lazy"/></Button>
       <figcaption><span>{String(i + 1).padStart(2, '0')}</span>{photo.alt}</figcaption>
     </figure>)}</div></div>}

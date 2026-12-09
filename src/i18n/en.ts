@@ -128,7 +128,7 @@ export const en: Dict = {
     food: {
       seoTitle: "Traditional Food & Restaurant",
       seoDesc: "Taste authentic Turkmen and Uzbek cuisine near Khiva: plov, tandir bread and festive feasts from 100 000 UZS per person.",
-      eyebrow: "Cuisine", title: "Turkmen & Uzbek cuisine", intro: "100 000–150 000 UZS per person, depending on the menu.",
+      eyebrow: "\n", title: "Turkmen & Uzbek cuisine", intro: "100 000–150 000 UZS per person, depending on the menu.",
       cards: [
         { title: "Traditional meal", meta: "100 000 UZS", text: "Plov or seasonal dish, salads, tandir bread and tea." },
         { title: "Festive feast", meta: "150 000 UZS", text: "Several Turkmen and Uzbek dishes served in the courtyard." },

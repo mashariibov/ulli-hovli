@@ -193,7 +193,7 @@ export const en: Dict = {
     contact: {
       seoTitle: "Contact Us",
       seoDesc: "Contact Ulli Hovli Turkmen fortress near Khiva by phone, WhatsApp or email.",
-      eyebrow: "Contact", title: "Contact us",
+      eyebrow: "\n", title: "Contact us",
     },
     privacy: {
       seoTitle: "Privacy Policy",

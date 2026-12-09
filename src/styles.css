@@ -179,19 +179,18 @@
 @keyframes book-turn { from { opacity: 0; transform: rotateY(calc(var(--dir, 1) * -25deg)) translateX(calc(var(--dir, 1) * 30px)); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .book-turn { animation: none; } }
 
-/* Curved museum photo hall. Scoped tokens also drive Three.js materials. */
+/* Curved museum photo hall in the site's sun-baked clay palette. Scoped tokens also drive Three.js materials (hex only). */
 :root {
-  --hall-wall: #29272c; --hall-lit-wall: #454047; --hall-ink: #f2ece2;
-  --hall-frame: #b8893e; --hall-mat: #e4d9c5; --hall-ceiling: #211f25;
-  --hall-floor: #393438; --hall-floor-line: #4c4547; --hall-grain: #514950;
-  --hall-glow: #ffd69abb; --hall-glow-soft: #e7ae6433; --hall-transparent: #e7ae6400;
-  --hall-border: #f2ece240; --hall-overlay: #211f25dd;
-  --hall-shadow: 0 15px 40px #15131966;
+  --hall-wall: #e3d6bf; --hall-lit-wall: #f3ead9; --hall-ink: #4a3230;
+  --hall-frame: #a8703f; --hall-ceiling: #cfbe9f;
+  --hall-floor: #b3a892; --hall-floor-line: #a1967f; --hall-grain: #d8cab0;
+  --hall-glow: #fff6dfdd; --hall-glow-soft: #fff0cc55; --hall-transparent: #fff0cc00;
+  --hall-border: #4a323040; --hall-overlay: #f3ead9e6;
+  --hall-shadow: 0 15px 40px #4a323033;
 }
 .photo-hall { background: var(--hall-wall); color: var(--hall-ink); position: relative; letter-spacing: 0; animation: none; }
 .hall-toolbar { height: 70px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--hall-border); }
-.hall-wordmark { font-family: var(--font-display); font-size: 26px; line-height: 1.2; }
-.hall-wordmark span { font-family: var(--font-sans); font-size: 13px; opacity: .65; }
+.hall-wordmark { font-family: var(--font-display); font-size: 26px; line-height: 1.2; margin: 0; animation: none; }
 .hall-toggle { display: flex; border: 1px solid var(--hall-border); border-radius: 6px; padding: 3px; flex-shrink: 0; }
 .hall-toggle button { color: var(--hall-ink); border-radius: 3px; font-size: 12px; height: 34px; padding: 0 12px; }
 .hall-toggle button[aria-pressed=true] { background: var(--hall-ink); color: var(--hall-wall); }
@@ -199,9 +198,8 @@
 .hall-canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
 .hall-canvas canvas { width: 100%; height: 100%; display: block; }
 .hall-loading { position: absolute; inset: 0; display: grid; place-items: center; }
-.hall-caption { position: absolute; left: 28px; bottom: 30px; pointer-events: none; max-width: calc(100% - 320px); text-shadow: var(--hall-shadow); }
+.hall-caption { position: absolute; left: 28px; bottom: 30px; pointer-events: none; max-width: calc(100% - 320px); padding: 10px 14px; border-radius: 8px; background: var(--hall-overlay); }
 .hall-caption p { font-size: 12px; line-height: 1.5; }
-.hall-caption h1 { font-family: var(--font-display); font-size: 92px; line-height: 1.05; letter-spacing: 0; margin: 8px 0; animation: none; }
 .hall-caption .hall-photo-name { max-width: 400px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hall-navigation { position: absolute; right: 28px; bottom: 32px; display: flex; gap: 10px; align-items: center; }
 .hall-navigation button { color: var(--hall-ink); border: 1px solid var(--hall-border); background: var(--hall-overlay); min-height: 44px; }
@@ -209,21 +207,20 @@
 .hall-navigation button:not(.hall-view) { width: 44px; border-radius: 50%; }
 .hall-view { max-width: 200px; height: auto; white-space: normal; }
 .hall-grid-wrap { padding: 40px 28px 60px; }
-.hall-grid-wrap h1 { font-size: 42px; margin-bottom: 32px; letter-spacing: 0; }
 .hall-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 32px 24px; }
 .hall-grid figure { min-width: 0; }
-.hall-grid-photo { width: 100%; height: auto; padding: 8px; border-radius: 2px; background: var(--hall-frame); box-shadow: var(--hall-shadow); }
-.hall-grid-photo img { width: 100%; aspect-ratio: 3/4; object-fit: contain; background: var(--hall-mat); }
+.hall-grid-photo { width: 100%; height: auto; padding: 5px; border-radius: 2px; background: var(--hall-frame); box-shadow: var(--hall-shadow); }
+.hall-grid-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
 .hall-grid figcaption { display: flex; gap: 12px; font-size: 13px; padding-top: 14px; overflow-wrap: anywhere; }
 .hall-grid figcaption span { opacity: .5; }
 .hall-dialog { background: var(--hall-wall); color: var(--hall-ink); border-color: var(--hall-border); width: calc(100% - 24px); max-height: 94dvh; padding: 24px; }
 .hall-dialog button { color: var(--hall-ink); }
 .hall-full-photo { width: 100%; height: min(65dvh, 700px); object-fit: contain; }
 @media(max-width: 819px) {
- .hall-toolbar { height: 64px; padding: 0 16px; } .hall-wordmark { font-size: 23px; } .hall-wordmark span { display: none; }
+ .hall-toolbar { height: 64px; padding: 0 16px; } .hall-wordmark { font-size: 23px; }
  .hall-toggle button { padding: 0 9px; } .hall-stage { height: calc(100dvh - 160px); min-height: 520px; }
- .hall-caption { left: 18px; bottom: 102px; max-width: calc(100% - 36px); } .hall-caption h1 { font-size: 58px; }
+ .hall-caption { left: 18px; bottom: 88px; max-width: calc(100% - 36px); }
  .hall-navigation { bottom: 24px; left: 18px; right: 18px; } .hall-view { margin-left: auto; }
  .hall-grid-wrap { padding: 28px 16px 40px; } .hall-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 14px; }
 }
-@media(max-height: 500px) and (orientation: landscape) { .hall-stage { min-height: 350px; } .hall-caption h1 { font-size: 48px; } }
+@media(max-height: 500px) and (orientation: landscape) { .hall-stage { min-height: 350px; } }

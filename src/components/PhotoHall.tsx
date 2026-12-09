@@ -50,8 +50,13 @@ export default function PhotoHall({ photos, controls, onSelect, onOpen, onFailur
       gradient.addColorStop(0, color('--hall-glow')); gradient.addColorStop(.45, color('--hall-glow-soft')); gradient.addColorStop(1, color('--hall-transparent'));
       ctx.fillStyle = gradient; ctx.fillRect(0, 0, 128, 256);
     });
-    const maps = photos.map(photo => {
-      const t = keep(new THREE.TextureLoader().load(photo.url)); t.colorSpace = THREE.SRGBColorSpace;
+    // Each frame resizes itself once its photo's real proportions are known.
+    const sizers: ((ratio: number) => void)[][] = photos.map(() => []);
+    const maps = photos.map((photo, i) => {
+      const t = keep(new THREE.TextureLoader().load(photo.url, loaded => {
+        const image = loaded.image as { width?: number; height?: number } | undefined;
+        if (image?.width && image.height) { const ratio = image.width / image.height; sizers[i]?.forEach(apply => apply(ratio)); }
+      })); t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); return t;
     });
     const frames: { mesh: THREE.Mesh; angle: number; radius: number; index: number; outside: boolean }[] = [];
@@ -64,26 +69,20 @@ export default function PhotoHall({ photos, controls, onSelect, onOpen, onFailur
         const radius = outside ? 17.93 : 12.27;
         const group = new THREE.Group(); group.position.set(radius * Math.cos(angle), 0, radius * Math.sin(angle));
         group.rotation.y = outside ? -angle - Math.PI / 2 : Math.PI / 2 - angle;
-        const width = 1.6, height = 2.05;
-        const glow = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.7, 3.2)), keep(new THREE.MeshBasicMaterial({ map: glowMap, transparent: true, depthWrite: false })));
+        const map = maps[index]; if (!map) continue;
+        const glow = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.1, 3.4)), keep(new THREE.MeshBasicMaterial({ map: glowMap, transparent: true, depthWrite: false })));
         glow.position.set(0, 2.65, .02); group.add(glow);
-        const frame = new THREE.Mesh(keep(new THREE.BoxGeometry(width + .11, height + .11, .08)), keep(new THREE.MeshBasicMaterial({ color: gold })));
+        const frame = new THREE.Mesh(keep(new THREE.BoxGeometry(1, 1, .08)), keep(new THREE.MeshBasicMaterial({ color: gold })));
         frame.position.set(0, 2.1, .08); group.add(frame);
-        const mat = new THREE.Mesh(keep(new THREE.PlaneGeometry(width, height)), keep(new THREE.MeshBasicMaterial({ color: color('--hall-mat') })));
-        mat.position.set(0, 2.1, .125); group.add(mat);
-        const picture = new THREE.Mesh(keep(new THREE.PlaneGeometry(width - .12, height - .12)), keep(new THREE.MeshBasicMaterial({ map: maps[index] })));
-        picture.position.set(0, 2.1, .135); group.add(picture);
-        // Preserve each photo's aspect ratio inside the mat, never crop it.
-        const map = maps[index]; if (map) {
-          const fit = () => { const image = map.image as { width: number; height: number } | undefined; if (!image?.width || !image.height) return;
-            const ratio = image.width / image.height; const boxRatio = (width - .12) / (height - .12);
-            picture.scale.set(ratio > boxRatio ? 1 : ratio / boxRatio, ratio > boxRatio ? boxRatio / ratio : 1, 1); };
-          fit(); const original = map.onUpdate; map.onUpdate = (...args) => { fit(); original?.(...args); };
-        }
+        const picture = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map })));
+        picture.position.set(0, 2.1, .125); group.add(picture);
+        // The frame takes the photo's own shape, so the photo fills it edge to edge without cropping.
+        const size = (ratio: number) => { const w = Math.min(2.5, 2.2 * ratio), h = w / ratio; picture.scale.set(w, h, 1); frame.scale.set(w + .1, h + .1, 1); };
+        size(.78); sizers[index]?.push(size);
         const labelMap = texture(512, 128, ctx => {
           ctx.fillStyle = ink; ctx.font = '24px Georgia'; const label = photos[index]?.alt || 'Ulli Hovli';
           ctx.fillText(label.length > 42 ? `${label.slice(0, 39)}…` : label, 8, 45, 490);
-          ctx.font = '16px monospace'; ctx.fillText(`ULLI HOVLI  /  ${String(index + 1).padStart(2, '0')}`, 8, 85);
+          ctx.font = '16px monospace'; ctx.fillText(String(index + 1).padStart(2, '0'), 8, 85);
         });
         const label = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.6, .4)), keep(new THREE.MeshBasicMaterial({ map: labelMap, transparent: true })));
         label.position.set(0, .65, .03); group.add(label);

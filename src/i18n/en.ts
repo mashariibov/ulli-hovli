@@ -175,7 +175,7 @@ export const en: Dict = {
     reviews: {
       seoTitle: "Reviews",
       seoDesc: "What travellers say about Ulli Hovli Turkmen fortress near Khiva.",
-      eyebrow: "Reviews", title: "Guest reviews", intro: "Reviews from Google and Tripadvisor will appear here.",
+      eyebrow: "\n\n\n", title: "Guest reviews", intro: "Reviews from Google and Tripadvisor will appear here.",
       body: ["Visited us? We would love to hear from you on Google Maps or Tripadvisor."],
     },
     faq: {

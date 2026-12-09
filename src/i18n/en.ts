@@ -208,7 +208,7 @@ export const en: Dict = {
     terms: {
       seoTitle: "Booking Terms",
       seoDesc: "Booking terms for Ulli Hovli: requests, availability checks, guest approval and confirmation.",
-      eyebrow: "Legal", title: "Booking Terms",
+      eyebrow: "\n", title: "Booking Terms",
       body: [
         "Sending a booking request is not a confirmed booking and does not involve payment.",
         "Our administration checks availability of dates, animals, masters, meals, transport and rooms, then sends you a final price.",

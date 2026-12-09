@@ -77,15 +77,18 @@ export function Footer() {
         <div className="text-sm opacity-80">
           <p>{SITE.phone}</p>
           <p>{SITE.email}</p>
-          <div className="mt-3 flex items-center gap-2">
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovli" title="@ullihovli" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovli" className="inline-flex items-center gap-2 opacity-80 transition-colors hover:text-gold">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></span>
+              <span>@ullihovli</span>
             </a>
-            <a href={SITE.instagramOfficial} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovliofficial" title="@ullihovliofficial" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            <a href={SITE.instagramOfficial} target="_blank" rel="noopener noreferrer" aria-label="Instagram — @ullihovliofficial" className="inline-flex items-center gap-2 opacity-80 transition-colors hover:text-gold">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></span>
+              <span>@ullihovliofficial</span>
             </a>
-            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram — @ullihovli" title="@ullihovli" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
-              <Send className="h-4 w-4" aria-hidden="true" />
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram — @ullihovli" className="inline-flex items-center gap-2 opacity-80 transition-colors hover:text-gold">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold"><Send className="h-4 w-4" aria-hidden="true" /></span>
+              <span>@ullihovli</span>
             </a>
           </div>
           <Link to="/book" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{t.ui.planBook}</Link>

@@ -5,7 +5,7 @@ import yurt from "@/assets/exp-yurt-building.jpg.asset.json";
 import horse from "@/assets/exp-horse-riding.webp.asset.json";
 import camel from "@/assets/exp-camel-riding.webp.asset.json";
 import forge from "@/assets/forge-workshop.png.asset.json";
-import crafts from "@/assets/about-image-2-webp.webp.asset.json";
+import carpet from "@/assets/exp-carpet-weaving.webp.asset.json";
 import fishing from "@/assets/exp-fishing.webp.asset.json";
 import archery from "@/assets/exp-archery.webp.asset.json";
 import bread from "@/assets/exp-bread-baking.webp.asset.json";
@@ -21,7 +21,7 @@ const CARD_IMAGES: CardImage[][] = [
   [{ src: horse.url, focus: "50% 32%" }],
   [{ src: camel.url, focus: "50% 42%" }],
   [{ src: forge.url }],
-  [{ src: crafts.url }],
+  [{ src: carpet.url, focus: "68% 50%" }],
   [{ src: fishing.url, focus: "40% 68%" }],
   [{ src: archery.url, focus: "78% 50%" }, { src: bread.url, focus: "58% 50%" }],
 ];

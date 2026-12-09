@@ -5,8 +5,9 @@ export const SITE = {
   address: "Urgench District, Khorezm Region, Uzbekistan",
   phone: "+998 94 235 42 60",
   email: "info@travelkhorezmkhivasarvar@gmail.com",
-  instagram: "https://taplink.cc/ullihovli",
-  telegram: "https://taplink.cc/ullihovli",
+  instagram: "https://www.instagram.com/ullihovli/",
+  instagramOfficial: "https://www.instagram.com/ullihovliofficial/",
+  telegram: "https://t.me/ullihovli",
 };
 
 export const NAV = [

@@ -12,7 +12,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
 import { useAccount } from "@/hooks/use-account";
-import { CalendarDays, UserRound, Menu, X, LogOut } from "lucide-react";
+import { CalendarDays, UserRound, Menu, X, LogOut, Send } from "lucide-react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -77,6 +77,14 @@ export function Footer() {
         <div className="text-sm opacity-80">
           <p>{SITE.phone}</p>
           <p>{SITE.email}</p>
+          <div className="mt-3 flex items-center gap-2">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            </a>
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-night-foreground/25 transition-colors hover:border-gold hover:text-gold">
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
           <Link to="/book" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{t.ui.planBook}</Link>
 
         </div>

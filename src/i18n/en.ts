@@ -166,7 +166,7 @@ export const en: Dict = {
     location: {
       seoTitle: "Location & How to Get Here",
       seoDesc: "Where is Ulli Hovli? Urgench District, Khorezm, near Khiva. Directions from Khiva, Urgench Airport and railway station.",
-      eyebrow: "Location", title: "How to get here", intro: "Urgench District, Khorezm Region, Uzbekistan",
+      eyebrow: "\n\n\n", title: "How to get here", intro: "Urgench District, Khorezm Region, Uzbekistan",
       sections: [
         { h: "From Khiva", p: "A short drive from Ichan Qala by taxi or our transfer." },
         { h: "From Urgench Airport & Railway Station", p: "Book a transfer with your visit request and we will meet you." },

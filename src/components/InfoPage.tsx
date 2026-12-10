@@ -21,7 +21,7 @@ export type CardImage = { src: string; focus?: string };
 export function Cards({ items, images }: { items: { title: string; text: string; meta?: string }[]; images?: CardImage[][] }) {
   if (images) {
     return (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-6 sm:grid-cols-2 ${items.length === 2 ? "" : "lg:grid-cols-3"}`}>
         {items.map((i, n) => {
           const pics = images[n] ?? [];
           return (

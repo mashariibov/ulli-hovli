@@ -3,6 +3,10 @@
     {
       "source": "/__l5e/assets-v1/:path*",
       "destination": "https://ulli-hovli-heritage-journeys.lovable.app/__l5e/assets-v1/:path*"
+    },
+    {
+      "source": "/~oauth/:path*",
+      "destination": "https://ulli-hovli-heritage-journeys.lovable.app/~oauth/:path*"
     }
   ]
 }

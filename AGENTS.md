@@ -24,3 +24,4 @@
 - The gallery merges bundled photos with published gallery CMS images through ContentProvider; it suppresses the shared duplicate image grid while preserving CMS body text.
 - Load the Three.js photo hall lazily behind ClientOnly, keeping WebGL allocation in effects; use scoped CSS hall tokens for its materials and dispose resources on unmount to preserve SSR and memory safety.
 - Off-Lovable hosts (e.g. Vercel) get uploaded photos through the /__l5e/assets-v1/ pass-through in src/server.ts (plus vercel.json rewrite), because that path is only served natively by Lovable hosting; keep both pointing at the published Lovable URL.
+- Social sign-in goes through the shared broker helper in src/lib/auth.ts: the relative /~oauth/initiate path on Lovable hosting, the published Lovable broker on every other origin, because that path is only served natively by Lovable hosting; keep the off-Lovable origin pointing at the published Lovable URL.

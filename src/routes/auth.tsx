@@ -3,7 +3,7 @@ import { UI } from '@/i18n/ui';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { lovable } from '@/integrations/lovable';
+import { signInWithSocial } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { pageHead } from '@/lib/site';
 import { useAccount } from '@/hooks/use-account';
@@ -18,7 +18,7 @@ function Auth() {
   const [message, setMessage] = useState(''); const [busy, setBusy] = useState(false);
   useEffect(() => { if (account) navigate({ to: account.isAdmin ? '/admin' : '/', replace: true }); }, [account, navigate]);
   async function submit(e: FormEvent) { e.preventDefault(); setBusy(true); setMessage(''); try { if (mode === 'signup') { const { error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: window.location.origin } }); setMessage(error?.message ?? a.confirmSent); } else { const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) setMessage(error.message); } } finally { setBusy(false); } }
-  async function social(provider: 'google' | 'lovable') { const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + '/auth' }); if (result.error) setMessage(result.error.message); }
+  async function social(provider: 'google' | 'lovable') { const result = await signInWithSocial(provider, window.location.origin + '/auth'); if (result.error) setMessage(result.error.message); }
   const input = 'mt-2 w-full rounded-lg border border-input bg-background px-4 py-3 text-sm';
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">

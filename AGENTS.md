@@ -23,3 +23,4 @@
 - Keep booking activity IDs/prices in the shared service catalogue, derive validation limits from its size, and merge localized activity names in useSiteT so selection and estimate labels stay consistent.
 - The gallery merges bundled photos with published gallery CMS images through ContentProvider; it suppresses the shared duplicate image grid while preserving CMS body text.
 - Load the Three.js photo hall lazily behind ClientOnly, keeping WebGL allocation in effects; use scoped CSS hall tokens for its materials and dispose resources on unmount to preserve SSR and memory safety.
+- Off-Lovable hosts (e.g. Vercel) get uploaded photos through the /__l5e/assets-v1/ pass-through in src/server.ts (plus vercel.json rewrite), because that path is only served natively by Lovable hosting; keep both pointing at the published Lovable URL.

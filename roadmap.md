@@ -10,4 +10,10 @@
 - [x] Restore signup/confirmation lifecycle triggers with database regression checks.
 - [x] Verify the main owner can open the admin panel and gallery editor.
 
-- [ ] Footer: Instagram va Telegram belgilariga alohida havolalarni ulash (foydalanuvchi havolalarni yuborishini kutmoqda; hozircha ikkalasi taplink)
+- [x] Footer: Instagram va Telegram uchun foydalanuvchi yuborgan alohida havolalar ulangan.
+
+# Google sign-in on the independent backend
+- [x] Route Google sign-in to the independently configured backend instead of the Lovable broker.
+- [x] Return to the public homepage without changing administrator permissions.
+- [x] Verify provider selection and errors in tests and the Google button's outgoing request in the browser.
+- [ ] Complete real Google sign-in after the user enables Google with valid OAuth credentials in their independent backend (live response reports a missing OAuth secret).

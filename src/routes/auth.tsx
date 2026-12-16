@@ -18,7 +18,7 @@ function Auth() {
   const [message, setMessage] = useState(''); const [busy, setBusy] = useState(false);
   useEffect(() => { if (account) navigate({ to: account.isAdmin ? '/admin' : '/', replace: true }); }, [account, navigate]);
   async function submit(e: FormEvent) { e.preventDefault(); setBusy(true); setMessage(''); try { if (mode === 'signup') { const { error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: window.location.origin } }); setMessage(error?.message ?? a.confirmSent); } else { const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) setMessage(error.message); } } finally { setBusy(false); } }
-  async function social(provider: 'google' | 'lovable') { const result = await signInWithSocial(provider, window.location.origin + '/auth'); if (result.error) setMessage(result.error.message); }
+  async function social(provider: 'google' | 'lovable') { setBusy(true); setMessage(''); try { const result = await signInWithSocial(provider, window.location.origin); if (result.error) setMessage(result.error.message); } finally { setBusy(false); } }
   const input = 'mt-2 w-full rounded-lg border border-input bg-background px-4 py-3 text-sm';
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
@@ -46,7 +46,7 @@ function Auth() {
           </form>
           <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{a.or}<span className="h-px flex-1 bg-border" /></div>
           <div className="grid gap-3">
-            <Button variant="outline" className="h-11" onClick={() => social('google')}>Google</Button>
+            <Button disabled={busy} variant="outline" className="h-11" onClick={() => social('google')}>Google</Button>
           </div>
           {mode === 'login' && <Button variant="ghost" className="mt-3 w-full" onClick={async () => { if (!email) { setMessage(a.enterEmail); return; } const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/reset-password' }); setMessage(error?.message ?? a.resetSent); }}>{a.forgot}</Button>}
           {message && <p role="status" className="mt-5 rounded-lg bg-muted p-3 text-sm">{message}</p>}

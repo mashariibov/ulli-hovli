@@ -1,13 +1,16 @@
-// Lovable's OAuth broker (/~oauth/initiate) only exists on Lovable hosting. On any other
-// host (Vercel, a VPS, a custom domain served elsewhere) that relative path 404s, so the
-// browser is sent to the broker on the published Lovable site instead. The broker then
-// hands the visitor to Google and back to redirect_uri, which stays on the current host.
+// Managed Cloud accounts use the Lovable broker; an independently configured
+// Supabase project uses its own Google provider instead.
 import { createLovableAuth, type OAuthProvider, type SignInWithOAuthResult } from "@lovable.dev/cloud-auth-js";
 import { supabase } from "@/integrations/supabase/client";
 
 export const LOVABLE_SITE_ORIGIN = "https://ulli-hovli-heritage-journeys.lovable.app";
 
 const BROKER_PATH = "/~oauth/initiate";
+
+export function usesManagedOAuth(backendUrl = import.meta.env['VITE_SUPABASE_URL']): boolean {
+  if (!backendUrl) return true;
+  return new URL(backendUrl).hostname === 'iskhjzvxwqomqsqpbshe.supabase.co';
+}
 
 export function oauthBrokerUrl(origin?: string): string {
   const current = origin ?? (typeof window === "undefined" ? "" : window.location.origin);
@@ -18,6 +21,18 @@ export async function signInWithSocial(
   provider: OAuthProvider,
   redirectUri: string,
 ): Promise<SignInWithOAuthResult> {
+  if (provider === 'google' && !usesManagedOAuth()) {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: redirectUri },
+      });
+      return error ? { error } : { error: null, redirected: true };
+    } catch (error) {
+      return { error: error instanceof Error ? error : new Error(String(error)) };
+    }
+  }
+
   const result = await createLovableAuth({ oauthBrokerUrl: oauthBrokerUrl() }).signInWithOAuth(provider, {
     redirect_uri: redirectUri,
   });
